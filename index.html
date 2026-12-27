@@ -256,7 +256,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">每天 09:00–20:00 營業</span></div>
       <div class="cta-row">
         <a class="btn btn-call" href="tel:+88633973923">☎ 打電話訂購 03-3973923</a>
-        <a class="btn btn-line" href="#order">用 LINE 訂購</a>
+        <a class="btn btn-ghost" href="#order">線上訂購</a>
       </div>
     </div>
     <figure class="hero-photo" style="margin:0">
@@ -385,8 +385,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       <h2>三步驟，貨到付款</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>填表單傳 LINE，或打電話</h3>
-        <p>用下面表單選好口味與數量，按綠色按鈕用 LINE 傳訂單給店家（LINE官方帳號：<b>@356xeqey</b>）；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
+      <div class="step"><div class="n">1</div><h3>線上填好訂購，或打電話</h3>
+        <p>用下面表單選好口味與數量，按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
       <div class="step"><div class="n">2</div><h3>確認豆子與價格</h3>
         <p>店家依你平常的喝法推薦豆子，確認數量與金額，談好再出貨。</p></div>
       <div class="step"><div class="n">3</div><h3>貨到付款</h3>
@@ -399,8 +399,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   <div class="wrap">
     <div class="sec-head">
       <div class="k">訂購表單</div>
-      <h2>填好，用 LINE 傳訂單</h2>
-      <p>填完右邊會自動產生訂單文字，按綠色按鈕開 LINE 傳給店家；也可以複製文字，或照著打電話唸。</p>
+      <h2>填好，按訂購完成</h2>
+      <p>在網站選好品項與數量，按「訂購完成」一次送出：訂單直接進店家信箱，不用再去別的表單重選。</p>
     </div>
     <div class="order-grid">
       <form class="form-card" id="orderForm" autocomplete="on">
@@ -483,11 +483,10 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
 
       <div class="preview-card">
         <h3>您的訂單文字</h3>
-        <p>左邊填什麼，這裡就自動寫好。按下面綠色按鈕，用 LINE 傳給店家。</p>
+        <p>左邊填什麼，這裡就自動寫好。確認無誤，按下面「訂購完成」送出。</p>
         <textarea id="orderText" readonly aria-label="產生的訂購詢問文字"></textarea>
-        <button type="button" class="btn btn-line" id="lineBtn">用 LINE 傳訂單給店家</button>
-        <p class="line-note">按下會直接開啟虎太屋 LINE 官方帳號 <b>@356xeqey</b> 的聊天室，訂單文字已填好，按傳送即可，不用再選人。還沒加好友的話，LINE 會先請您加入好友。手機按最方便；用電腦時請改複製文字或打電話。</p>
-        <button type="button" class="btn btn-call" id="copyBtn">複製訂單文字</button>
+        <button type="button" class="btn btn-call" id="submitBtn">訂購完成</button>
+        <p class="line-note">按下「訂購完成」，訂單就送到店家信箱。店家確認豆子與金額後會與您聯絡，貨到付款。</p>
         <a class="btn btn-light" href="tel:+88633973923">☎ 直接打電話 03-3973923</a>
         <div class="copied" id="copyMsg" aria-live="polite"></div>
       </div>
@@ -512,7 +511,6 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         <div class="visit-btns">
           <a class="btn btn-dark" id="dirBtn" href="https://www.google.com/maps/dir/?api=1&destination=%E8%99%8E%E5%A4%AA%E5%B1%8B%E5%AE%B6%E7%94%A8%E5%92%96%E5%95%A1%E6%89%B9%E7%99%BC%2C%20%E6%96%87%E5%8C%96%E4%B8%80%E8%B7%AF80%E8%99%9F%2C%20%E6%A1%83%E5%9C%92%E5%B8%82%E9%BE%9C%E5%B1%B1%E5%8D%80%2C%20%E5%8F%B0%E7%81%A3" target="_blank" rel="noopener">開地圖導航</a>
           <a class="btn btn-outline" href="tel:+88633973923">☎ 打電話</a>
-          <a class="btn btn-line" href="#order">用 LINE 訂購</a>
         </div>
       </div>
       <div>
@@ -542,8 +540,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       <div class="a">可以。<b>宅配貨到付款</b>，收到咖啡再付錢；住附近也可以到龜山文化一路80號店裡自取。</div>
     </details>
     <details>
-      <summary>可以用 LINE 訂購嗎？</summary>
-      <div class="a">可以。填好上方訂購表單，按綠色「<b>用 LINE 傳訂單給店家</b>」，會直接開啟虎太屋 LINE 官方帳號 <b>@356xeqey</b> 的聊天室，訂單文字已填好，按傳送就好，不用再選人。還沒加好友的話，LINE 會先請您加入好友。店家確認豆子與金額後才出貨，貨到付款。</div>
+      <summary>怎麼線上訂購？</summary>
+      <div class="a">填好上方訂購表單，按「<b>訂購完成</b>」，訂單就送到店家信箱。店家確認豆子與金額後會與您聯絡，貨到付款；也可以打電話 <b>03-3973923</b> 訂購。</div>
     </details>
     <details>
       <summary>為什麼是 KONE 沖煮，不用濾紙？</summary>
@@ -683,36 +681,55 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   });
   setRoast("中焙");
 
-  /* LINE 傳訂單：用官方帳號 @356xeqey 的 oaMessage 連結，
-     直接開啟虎太屋聊天室並帶入訂單文字，客人按傳送即可，不用再選人。
-     爸媽加為官方帳號管理成員後，三人都能在官方帳號後台看到同一批訂單。 */
-  $("lineBtn").addEventListener("click", function(){
+  /* 只用「訂購完成」一個按鈕：把網站選項送進 Google 表單，
+     主帳戶信箱收到通知。訂單送進主帳戶 Google 表單。 */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScl7yz9HfkreqFA0UC3RPNvYqhcUeQkWN8kdAFfp3swr8EE5A/formResponse";
+  var FORM_ENTRY = {
+    name:"entry.565534432", phone:"entry.1548300689", address:"entry.843568225", custom:"entry.1538564645",
+    items:{ "深培":"entry.1903709462", "阿帕內卡":"entry.470736148", "奇喬特佩克":"entry.1102266753", "卡卡瓦蒂克":"entry.983517157", "特卡帕":"entry.1324970336", "埃爾巴爾薩莫":"entry.1567089548", "阿洛特佩克":"entry.392752390", "黃金曼特寧":"entry.464115383", "耶加雪菲":"entry.747735468", "薇薇特南果":"entry.829407976", "聖文森":"entry.816968476", "聖奧古斯丁":"entry.635634138", "SHB":"entry.542872807" }
+  };
+  function submitGoogleForm(text){
+    var bean = $("fBean").value.trim();
+    var fields = {};
+    if(FORM_ENTRY.name) fields[FORM_ENTRY.name] = $("fName").value.trim();
+    if(FORM_ENTRY.phone) fields[FORM_ENTRY.phone] = $("fPhone").value.trim();
+    if(FORM_ENTRY.address) fields[FORM_ENTRY.address] =
+      state.ship.indexOf("宅配")===0 ? $("fAddr").value.trim() : "到店自取";
+    var matched = false;
+    if(state.type.indexOf("客制品")!==0){
+      for(var k in FORM_ENTRY.items){
+        if(bean.indexOf(k)>=0 && FORM_ENTRY.items[k]){
+          fields[FORM_ENTRY.items[k]] = String(state.qty); matched = true; break;
+        }
+      }
+    }
+    /* 完整訂單文字一律放進客製品欄，烘焙／沖煮／磨粉／取貨等選項不遺漏 */
+    if(FORM_ENTRY.custom) fields[FORM_ENTRY.custom] = text;
+    if(!FORM_ENTRY.name || !FORM_ENTRY.phone || !FORM_ENTRY.address || !FORM_ENTRY.custom)
+      return Promise.resolve(false);
+    var body = new URLSearchParams(fields);
+    return fetch(FORM_ACTION, {method:"POST", mode:"no-cors", keepalive:true,
+      headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
+      .then(function(){ return true; }).catch(function(){ return false; });
+  }
+  $("submitBtn").addEventListener("click", function(){
     var text = $("orderText").value;
-    $("copyMsg").textContent = "正在開啟虎太屋 LINE 官方帳號 @356xeqey，訂單文字已填好，按傳送即可。";
-    window.location.href = "https://line.me/R/oaMessage/@356xeqey/?" + encodeURIComponent(text);
+    if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
+       (state.ship.indexOf("宅配")===0 && !$("fAddr").value.trim())){
+      $("copyMsg").textContent = "請先填稱呼、電話" +
+        (state.ship.indexOf("宅配")===0 ? "與宅配地址" : "") + "，再按送出。";
+      return;
+    }
+    var btn = $("submitBtn"); btn.disabled = true;
+    $("copyMsg").textContent = "訂單送出中…";
+    submitGoogleForm(text).then(function(ok){
+      $("copyMsg").textContent = ok
+        ? "✓ 訂購完成！訂單已送到店家信箱，店家確認後會與您聯絡。"
+        : "送出沒成功，請打電話 03-3973923 訂購。";
+      btn.disabled = false;
+    });
   });
 
-  /* 複製 */
-  $("copyBtn").addEventListener("click", function(){
-    var text = $("orderText").value;
-    function done(ok){
-      $("copyMsg").textContent = ok
-        ? "✓ 已複製！貼到 LINE 傳給虎太屋官方帳號（@356xeqey），或打 03-3973923 照著說。"
-        : "複製沒成功，請長按上方文字手動複製。";
-      if(ok) setTimeout(function(){ $("copyMsg").textContent=""; }, 6000);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){done(true);}, function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = $("orderText"); ta.removeAttribute("readonly");
-      ta.select(); ta.setSelectionRange(0, text.length);
-      var ok = false;
-      try{ ok = document.execCommand("copy"); }catch(e){}
-      ta.setAttribute("readonly","");
-      done(ok);
-    }
-  });
 
   /* 地圖 */
   var place = { label:"虎太屋家用咖啡批發", address:"文化一路80號",
