@@ -465,7 +465,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
             <label id="qtyLabel">數量</label>
             <div class="stepper" role="group" aria-labelledby="qtyLabel">
               <button type="button" id="qtyMinus" aria-label="減少一包">−</button>
-              <output id="qtyOut" aria-live="polite">2 包</output>
+              <output id="qtyOut" aria-live="polite">0 包</output>
               <button type="button" id="qtyPlus" aria-label="增加一包">＋</button>
             </div>
           </div>
@@ -606,7 +606,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     "不確定，請老闆推薦":"<b>交給老闆</b>：把你平常的沖法與口味告訴店家，依烘焙技術幫你配最適合的豆子。"
   };
 
-  var state = { type:"通銷品（照價目表）", roast:"中焙", brew:"無濾紙專用", grind:"咖啡豆（不磨粉）", ship:"宅配・貨到付款", qty:2 };
+  var state = { type:"通銷品（照價目表）", roast:"中焙", brew:"無濾紙專用", grind:"咖啡豆（不磨粉）", ship:"宅配・貨到付款", qty:0 };
 
   function pressGroup(container, value){
     var btns = container.querySelectorAll("button");
@@ -643,7 +643,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     $("addrField").style.display = state.ship.indexOf("宅配")===0 ? "" : "none";
   });
 
-  $("qtyMinus").addEventListener("click", function(){ state.qty = Math.max(1, state.qty-1); render(); });
+  $("qtyMinus").addEventListener("click", function(){ state.qty = Math.max(0, state.qty-1); render(); });
   $("qtyPlus").addEventListener("click", function(){ state.qty = Math.min(99, state.qty+1); render(); });
 
   ["fName","fPhone","fBean","fAddr","fNote"].forEach(function(id){
@@ -720,6 +720,12 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   }
   $("submitBtn").addEventListener("click", function(){
     var text = $("orderText").value;
+    if(!$("fBean").value.trim() || !(state.qty >= 1)){
+      $("copyMsg").textContent = "請先填品項並選數量（至少 1 包），再按訂購完成。";
+      if(!$("fBean").value.trim()){ $("fBean").focus(); }
+      else { $("qtyPlus").focus(); }
+      return;
+    }
     if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
        (state.ship.indexOf("宅配")===0 && !$("fAddr").value.trim())){
       $("copyMsg").textContent = "請先填稱呼、電話" +
