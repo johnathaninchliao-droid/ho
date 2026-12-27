@@ -211,6 +211,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(
 #orderText{width:100%;min-height:238px;background:#fffdf8;color:#2a1c12;border:0;border-radius:16px;
   padding:18px;font-size:17px;line-height:1.8;resize:vertical}
 .preview-card .btn{width:100%;margin-top:16px}
+.confirm-qty{margin-top:16px;background:rgba(255,253,248,.12);border:1.5px dashed #e8b36a;border-radius:16px;padding:14px 16px;color:#fff3df}
+.confirm-qty b{display:block;font-size:18px;margin-bottom:6px}
+.confirm-qty div{font-size:16.5px;line-height:1.65;white-space:pre-line}
 .btn-line{background:#06c755;color:#fff}
 .btn-line:hover{background:#05a648}
 .line-note{margin-top:14px;font-size:15.5px;line-height:1.7;color:#dec7a8;text-align:left}
@@ -507,6 +510,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         <h3>您的訂單文字</h3>
         <p>左邊填什麼，這裡就自動寫好。確認無誤，按下面「訂購完成」送出。</p>
         <textarea id="orderText" readonly aria-label="產生的訂購詢問文字"></textarea>
+        <div class="confirm-qty" id="confirmQty" aria-live="polite"><b>送出前再次確認數量</b><div id="confirmQtyList">尚未選購</div></div>
         <button type="button" class="btn btn-call" id="submitBtn">訂購完成</button>
         <p class="line-note">按下「訂購完成」，訂單就送到店家信箱。店家確認豆子與金額後會與您聯絡，貨到付款。</p>
         <a class="btn btn-light" href="tel:+88633973923">☎ 直接打電話 03-3973923</a>
@@ -786,6 +790,22 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     if(state.ship.indexOf("宅配")===0 && addr) lines.push("宅配地址：" + addr);
     if(note) lines.push("備註：" + note);
     lines.push(state.type.indexOf("客制品")===0 ? "客制品請依規格報價，謝謝！" : "請幫我確認豆子與金額，謝謝！");
+    /* 送出前再次確認數量：放在「訂購完成」按鈕正上方 */
+    var cq = [];
+    if(state.type.indexOf("客制品")===0){
+      cq.push(bean ? "客制品規格與數量：" + bean : "客制品：尚未填規格與數量");
+    }else{
+      var cItems = collectLines(), cCount = 0, cTotal = 0;
+      if(!cItems.length) cq.push("尚未選購");
+      cItems.forEach(function(it){
+        var parts = [];
+        if(it.q500>0){ parts.push("500g×"+it.q500); cCount += it.q500; cTotal += it.p.p500*it.q500; }
+        if(it.q1000>0){ parts.push("1公斤×"+it.q1000); cCount += it.q1000; cTotal += it.p.p1000*it.q1000; }
+        cq.push("・" + it.p.name + "：" + parts.join("、"));
+      });
+      if(cItems.length) cq.push("共 " + cCount + " 份，合計約 " + cTotal + " 元");
+    }
+    $("confirmQtyList").textContent = cq.join("\n");
     $("orderText").value = lines.join("\n");
   }
 
@@ -847,6 +867,13 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
        (state.ship.indexOf("宅配")===0 && !$("fAddr").value.trim())){
       $("copyMsg").textContent = "請先填稱呼、電話" +
         (state.ship.indexOf("宅配")===0 ? "與宅配地址" : "") + "，再按送出。";
+      return;
+    }
+    /* 最後再次確認數量，取消就不送出 */
+    var summary = $("confirmQtyList").textContent;
+    if(!window.confirm("送出前再次確認數量\n\n" + summary + "\n\n數量正確，按「確定」送出；要改數量，按「取消」。")){
+      $("copyMsg").textContent = "已取消送出。請在訂單裡調整數量，確認後再按訂購完成。";
+      $("confirmQty").scrollIntoView({behavior:"smooth", block:"center"});
       return;
     }
     var btn = $("submitBtn");
