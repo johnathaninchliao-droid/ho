@@ -305,10 +305,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:baseline;just
 footer .fname{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;color:var(--cream)}
 footer a{color:var(--cream);font-weight:900;text-decoration:none}
 
-.brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:9px;border:2px solid var(--copper);border-radius:50%;color:var(--copper);font-size:20px;vertical-align:-9px;background:var(--chip)}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border:2px solid #c1272d;border-radius:50%;color:#c1272d;font-size:11px;font-weight:900;letter-spacing:0;vertical-align:-8px;background:#fff8ee}.brand-mark>span{display:grid;place-items:center;width:21px;height:21px;border:1.5px solid #c1272d;line-height:1}
 .brand-kotaya{letter-spacing:.28em}
 .hero-brand{display:flex;align-items:center;gap:14px;margin:8px 0 2px}
-.hero-logo{flex:0 0 auto;width:74px;height:74px;border:3px solid #e0a468;border-radius:50%;display:grid;place-items:center;color:#f5c98a;background:rgba(224,164,104,.12);font-family:"Noto Serif TC",serif;font-size:38px;font-weight:900;box-shadow:inset 0 0 0 5px rgba(224,164,104,.18)}
+.hero-logo{flex:0 0 auto;width:54px;height:54px;border:2.5px solid #c1272d;border-radius:50%;display:grid;place-items:center;color:#c1272d;background:#fff8ee;font-family:"Noto Serif TC",serif;font-size:17px;font-weight:900}.hero-logo>span{display:grid;place-items:center;width:38px;height:38px;border:2px solid #c1272d;line-height:1}
 .hero-brand-text{min-width:0}
 .kotaya{color:#e0a468;font-family:"Noto Sans TC",sans-serif;font-size:clamp(15px,2.4vw,20px);font-weight:900;letter-spacing:.42em;margin-top:2px}
 .btn-knowledge{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:11px 18px;border:2px solid #e0a468;border-radius:999px;color:#f5c98a;text-decoration:none;font-weight:900;background:rgba(224,164,104,.10)}
@@ -319,14 +319,14 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
 .bean-card p{color:var(--muted);margin:0}
 .myth{border-left:5px solid var(--copper);background:var(--surface);border-radius:0 16px 16px 0;padding:16px 20px;margin:14px 0}
 .myth b{color:var(--copper-d)}
-@media(max-width:760px){.hero-logo{width:58px;height:58px;font-size:30px}.bean-grid{grid-template-columns:1fr}.brand-mark{width:32px;height:32px;font-size:17px}}
+@media(max-width:760px){.hero-logo{width:44px;height:44px;font-size:14px}.hero-logo>span{width:31px;height:31px}.bean-grid{grid-template-columns:1fr}.brand-mark{width:28px;height:28px;font-size:10px}.brand-mark>span{width:19px;height:19px}}
 </style>
 </head>
 <body>
 
 <nav aria-label="頁面導覽">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">虎</span>虎太屋<small class="brand-kotaya">KOTAYA</small></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span>虎太</span></span>虎太屋<small class="brand-kotaya">KOTAYA</small></a>
     <div class="nav-links">
       <a href="bean-knowledge.html">豆知識・店家資訊</a>
       <a href="#price">通銷品價目</a>
@@ -340,7 +340,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="k">桃園龜山・全省運送・家用咖啡批發</div>
-      <div class="hero-brand"><div class="hero-logo" aria-label="虎太屋商標">虎</div><div class="hero-brand-text"><h1>虎太屋<span class="no-filter">無濾紙專用</span></h1><div class="kotaya">KOTAYA</div></div></div>
+      <div class="hero-brand"><div class="hero-logo" aria-label="虎太屋商標：外圓內方，紅色虎太二字"><span>虎太</span></div><div class="hero-brand-text"><h1>虎太屋<span class="no-filter">無濾紙專用</span></h1><div class="kotaya">KOTAYA</div></div></div>
       <h1><span class="sub">每天烘，馬上送。</span></h1>
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">每天 09:00–20:00 營業</span></div>
       <div class="cta-row">
