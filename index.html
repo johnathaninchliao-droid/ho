@@ -729,7 +729,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
       var label = spec==="q500" ? "500g" : "1公斤";
       var qty = cart[idx] ? cart[idx][spec] : 0;
-      b.textContent = qty>0 ? "✓ 已加入" : "加入訂單";
+      b.textContent = qty>0 ? "✓ 已加入 ×"+qty : "加入訂單";
       b.classList.toggle("added", qty>0);
     });
     var t = cartTotal(), bar = $("cartBar");
