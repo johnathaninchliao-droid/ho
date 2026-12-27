@@ -141,6 +141,13 @@ table.price thead th{border-top:0;background:var(--roast2);color:var(--cream);fo
 table.price td.num{white-space:nowrap;font-weight:900}
 table.price td.num small{display:block;font-weight:500;color:var(--muted)}
 table.price td.origin{font-weight:900;white-space:nowrap}
+table.price th.spec,table.price td.spec{text-align:center;width:190px}
+table.price th.spec500,table.price td.spec500{border-left:3px solid var(--copper);background:rgba(180,105,45,.07)}
+table.price th.spec1000,table.price td.spec1000{border-left:3px solid var(--roast2);background:rgba(62,39,24,.06)}
+table.price thead th.spec500{background:#8a4b1f}
+table.price thead th.spec1000{background:var(--roast2)}
+table.price td.spec .price{font-size:19px}
+table.price td.spec small{margin-top:2px}
 .custom-box{margin-top:44px;background:var(--roast);color:var(--cream);border-radius:24px;padding:36px}
 .custom-box .k{color:#e0a468;font-weight:900;letter-spacing:.14em;font-size:15px}
 .custom-box h3{font-size:clamp(26px,4vw,36px);font-weight:900;margin:6px 0 12px}
@@ -363,30 +370,30 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <div class="sec-head">
       <div class="k">通銷品・公開價目</div>
       <h2>通銷品價目表</h2>
-      <p>虎太屋鮮活・特選・飄香咖啡豆焙制所。點每個品項的「500g」或「1公斤」按鈕，就會加入下面訂單並自動總計；可多項一起選。</p>
+      <p>虎太屋鮮活・特選・飄香咖啡豆焙制所。在想買的規格欄按「加入訂單」，就會加入下面訂單並自動總計；可多項一起選。</p>
     </div>
     <div class="price-note">生效日期：115年1月1日起・500g（1袋）／1公斤（2袋）</div>
     <div class="cart-bar" id="cartBar" aria-live="polite"></div>
     <h3 class="price-group">獨賣</h3>
     <div class="table-wrap"><table class="price">
-<thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th>500g（1袋）</th><th>1公斤（2袋）</th></tr></thead><tbody>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>深培・義式・精品級・無濾紙專用・高厚度</td><td class="num">540元<small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1080元<small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿帕內卡－伊拉馬特佩克 Apaneca-Ilamatepec・特大顆・精品級・無濾紙專用</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>奇喬特佩克 Chichontepec・精品級・無濾紙專用</td><td class="num">1250元<small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">2500元<small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>卡卡瓦蒂克 Cacahuatique Mountain Range・精品級・無濾紙專用</td><td class="num">2000元<small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">4000元<small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>特卡帕 Tecapa・精品級・無濾紙專用</td><td class="num">1500元<small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">3000元<small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>埃爾巴爾薩莫 El Balsamo・精品級・無濾紙專用</td><td class="num">3000元<small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">6000元<small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿洛特佩克 Alotepec・精品級・無濾紙專用</td><td class="num">2500元<small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">5000元<small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th class="spec spec500">500g（1袋）</th><th class="spec spec1000">1公斤（2袋）</th></tr></thead><tbody>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>深培・義式・精品級・無濾紙專用・高厚度</td><td class="num spec spec500"><span class="price">540元</span><small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1080元</span><small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿帕內卡－伊拉馬特佩克 Apaneca-Ilamatepec・特大顆・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">840元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1680元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>奇喬特佩克 Chichontepec・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">1250元</span><small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">2500元</span><small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>卡卡瓦蒂克 Cacahuatique Mountain Range・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">2000元</span><small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">4000元</span><small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>特卡帕 Tecapa・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">1500元</span><small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">3000元</span><small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>埃爾巴爾薩莫 El Balsamo・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">3000元</span><small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">6000元</span><small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿洛特佩克 Alotepec・精品級・無濾紙專用</td><td class="num spec spec500"><span class="price">2500元</span><small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">5000元</span><small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
 </tbody></table></div>
     <h3 class="price-group">自家特選</h3>
     <div class="table-wrap"><table class="price">
-<thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th>500g（1袋）</th><th>1公斤（2袋）</th></tr></thead><tbody>
-<tr><td class="origin">印尼・自家特選</td><td>黃金曼特寧・精品級・無濾紙專用（升級原品項）</td><td class="num">600元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1200元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">非洲・自家特選</td><td>耶加雪菲 G1・精品級・無濾紙專用（升級原品項）</td><td class="num">960元<small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1920元<small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">瓜地馬拉・自家特選</td><td>薇薇特南果・精品級・無濾紙專用（取代薇拉）</td><td class="num">780元<small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1560元<small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">宏都拉斯・自家特選</td><td>聖文森處理廠・精品級・無濾紙專用（升級原品項）</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">哥倫比亞・自家特選</td><td>聖奧古斯丁・精品級・無濾紙專用（精選升級）</td><td class="num">600元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1200元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
-<tr><td class="origin">哥斯大黎加・自家特選</td><td>高海拔嚴格硬豆（SHB）・精品級・無濾紙專用（金吉利升級）</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th class="spec spec500">500g（1袋）</th><th class="spec spec1000">1公斤（2袋）</th></tr></thead><tbody>
+<tr><td class="origin">印尼・自家特選</td><td>黃金曼特寧・精品級・無濾紙專用（升級原品項）</td><td class="num spec spec500"><span class="price">600元</span><small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1200元</span><small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">非洲・自家特選</td><td>耶加雪菲 G1・精品級・無濾紙專用（升級原品項）</td><td class="num spec spec500"><span class="price">960元</span><small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1920元</span><small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">瓜地馬拉・自家特選</td><td>薇薇特南果・精品級・無濾紙專用（取代薇拉）</td><td class="num spec spec500"><span class="price">780元</span><small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1560元</span><small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">宏都拉斯・自家特選</td><td>聖文森處理廠・精品級・無濾紙專用（升級原品項）</td><td class="num spec spec500"><span class="price">840元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1680元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">哥倫比亞・自家特選</td><td>聖奧古斯丁・精品級・無濾紙專用（精選升級）</td><td class="num spec spec500"><span class="price">600元</span><small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1200元</span><small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
+<tr><td class="origin">哥斯大黎加・自家特選</td><td>高海拔嚴格硬豆（SHB）・精品級・無濾紙專用（金吉利升級）</td><td class="num spec spec500"><span class="price">840元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q500" aria-label="加入訂單 500g">加入訂單</button></td><td class="num spec spec1000"><span class="price">1680元</span><small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q1000" aria-label="加入訂單 1公斤">加入訂單</button></td></tr>
 </tbody></table></div>
     <ul class="price-remarks">
       <li>包裝規格：500g為1袋；1公斤為2袋，1包500g。</li>
@@ -415,7 +422,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>線上填好訂購，或打電話</h3>
-        <p>在價目表點「500g」或「1公斤」按鈕加入訂單，填好資料按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
+        <p>在價目表想買的規格欄按「加入訂單」，填好資料按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
       <div class="step"><div class="n">2</div><h3>確認豆子與價格</h3>
         <p>店家依你平常的喝法推薦豆子，確認數量與金額，談好再出貨。</p></div>
       <div class="step"><div class="n">3</div><h3>貨到付款</h3>
@@ -429,7 +436,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <div class="sec-head">
       <div class="k">訂購表單</div>
       <h2>填好，按訂購完成</h2>
-      <p>在上面價目表點「500g」或「1公斤」按鈕，品項就會出現在這裡並自動總計；數量可在這裡增減，填好按「訂購完成」送出。</p>
+      <p>在上面價目表想買的規格欄按「加入訂單」，品項就會出現在這裡並自動總計；數量可在這裡增減，填好按「訂購完成」送出。</p>
     </div>
     <div class="order-grid">
       <form class="form-card" id="orderForm" autocomplete="on">
@@ -706,7 +713,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   function renderCart(){
     var box = $("orderLines"), items = collectLines();
     if(!items.length){
-      box.innerHTML = '<div class="cart-empty">尚未選購。請到上面價目表，點品項的「500g」或「1公斤」按鈕加入訂單。</div>';
+      box.innerHTML = '<div class="cart-empty">尚未選購。請到上面價目表，在想買的規格欄按「加入訂單」。</div>';
       return;
     }
     box.innerHTML = items.map(function(it){
@@ -722,7 +729,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
       var label = spec==="q500" ? "500g" : "1公斤";
       var qty = cart[idx] ? cart[idx][spec] : 0;
-      b.textContent = qty>0 ? "✓ "+label+" 已選 ×"+qty+"（再點加一）" : "＋ "+label+" 加入訂單";
+      b.textContent = qty>0 ? "✓ 已加入" : "加入訂單";
       b.classList.toggle("added", qty>0);
     });
     var t = cartTotal(), bar = $("cartBar");
@@ -774,7 +781,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       lines.push("規格要求：" + (bean || "（想洽詢客制品，請聯絡我談規格）"));
     }else{
       var items = collectLines(), total = 0;
-      if(!items.length) lines.push("訂購品項：（尚未選購，請在價目表點 500g 或 1公斤 按鈕）");
+      if(!items.length) lines.push("訂購品項：（尚未選購，請在價目表按「加入訂單」）");
       items.forEach(function(it){
         var parts = [];
         if(it.q500>0){ parts.push("500g×"+it.q500); total += it.p.p500*it.q500; }
@@ -857,7 +864,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         $("fBean").focus(); return;
       }
     }else if(!collectLines().length){
-      $("copyMsg").textContent = "請先在價目表點「500g」或「1公斤」按鈕加入訂單，再按訂購完成。";
+      $("copyMsg").textContent = "請先在價目表想買的規格欄按「加入訂單」，再按訂購完成。";
       document.getElementById("price").scrollIntoView({behavior:"smooth"});
       var firstBuy = document.querySelector(".buy-btn");
       if(firstBuy) firstBuy.focus({preventScroll:true});
