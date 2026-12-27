@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>虎太屋無濾紙專用｜家用咖啡批發・每天烘</title>
-<meta name="description" content="虎太屋家用咖啡批發，咖啡為無濾紙專用，金屬濾網沖煮不用濾紙。桃園市龜山區文化一路80號，每天09:00–20:00，每天烘焙不用等，價格回饋主顧，貨到付款。電話03-3973923，LINE官方帳號@356xeqey。" />
+<title>虎太屋 KOTAYA 無濾紙專用｜家用咖啡批發・每天烘，馬上送</title>
+<meta name="description" content="虎太屋家用咖啡批發，咖啡為無濾紙專用，金屬濾網沖煮不用濾紙。桃園市龜山區文化一路80號，全省運送，每天09:00–20:00，每天烘，馬上送，價格回饋主顧，貨到付款。電話03-3973923，LINE官方帳號@356xeqey。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -304,16 +304,33 @@ footer{background:var(--roast);color:#dec7a8;padding:48px 0 calc(48px + max(env(
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:baseline;justify-content:space-between}
 footer .fname{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;color:var(--cream)}
 footer a{color:var(--cream);font-weight:900;text-decoration:none}
+
+.brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:9px;border:2px solid var(--copper);border-radius:50%;color:var(--copper);font-size:20px;vertical-align:-9px;background:var(--chip)}
+.brand-kotaya{letter-spacing:.28em}
+.hero-brand{display:flex;align-items:center;gap:14px;margin:8px 0 2px}
+.hero-logo{flex:0 0 auto;width:74px;height:74px;border:3px solid #e0a468;border-radius:50%;display:grid;place-items:center;color:#f5c98a;background:rgba(224,164,104,.12);font-family:"Noto Serif TC",serif;font-size:38px;font-weight:900;box-shadow:inset 0 0 0 5px rgba(224,164,104,.18)}
+.hero-brand-text{min-width:0}
+.kotaya{color:#e0a468;font-family:"Noto Sans TC",sans-serif;font-size:clamp(15px,2.4vw,20px);font-weight:900;letter-spacing:.42em;margin-top:2px}
+.btn-knowledge{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:11px 18px;border:2px solid #e0a468;border-radius:999px;color:#f5c98a;text-decoration:none;font-weight:900;background:rgba(224,164,104,.10)}
+.btn-knowledge:hover{background:rgba(224,164,104,.22)}
+.bean-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.bean-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bean-card b{display:block;font-size:20px;margin-bottom:6px}
+.bean-card p{color:var(--muted);margin:0}
+.myth{border-left:5px solid var(--copper);background:var(--surface);border-radius:0 16px 16px 0;padding:16px 20px;margin:14px 0}
+.myth b{color:var(--copper-d)}
+@media(max-width:760px){.hero-logo{width:58px;height:58px;font-size:30px}.bean-grid{grid-template-columns:1fr}.brand-mark{width:32px;height:32px;font-size:17px}}
 </style>
 </head>
 <body>
 
 <nav aria-label="頁面導覽">
   <div class="wrap">
-    <a class="brand" href="#top">虎太屋<small>家用咖啡批發</small></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">虎</span>虎太屋<small class="brand-kotaya">KOTAYA</small></a>
     <div class="nav-links">
       <a href="#why">為什麼選虎太屋</a>
       <a href="#no-light">為什麼不賣淺焙</a>
+      <a href="#bean-knowledge">豆知識・闢謠查證</a>
       <a href="#price">通銷品價目</a>
       <a href="#order">訂購表單</a>
       <a href="#visit">來店地圖</a>
@@ -326,10 +343,12 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="k">桃園龜山・家用咖啡批發</div>
-      <h1>虎太屋<span class="no-filter">無濾紙專用</span><span class="sub">每天烘，不用等。</span></h1>
+      <div class="k">桃園龜山・全省運送・家用咖啡批發</div>
+      <div class="hero-brand"><div class="hero-logo" aria-label="虎太屋商標">虎</div><div class="hero-brand-text"><h1>虎太屋<span class="no-filter">無濾紙專用</span></h1><div class="kotaya">KOTAYA</div></div></div>
+      <h1><span class="sub">每天烘，馬上送。</span></h1>
       <p class="lead">把烘焙技術用在家裡喝的咖啡上，<b>價格回饋主顧</b>，靠老客人介紹新客人。本店咖啡<b>主要適用無濾紙專用金屬濾網沖煮</b>。想喝新鮮的，打一通電話就好，<b>貨到付款</b>。</p>
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">每天 09:00–20:00 營業</span></div>
+      <a class="btn-knowledge" href="#bean-knowledge">☕ 豆知識・闢謠與查證 →</a>
       <div class="cta-row">
         <a class="btn btn-call" href="tel:+88633973923">☎ 打電話訂購 03-3973923</a>
         <a class="btn btn-ghost" href="#roast">線上訂購</a>
@@ -344,7 +363,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
 
 <div class="facts" aria-label="虎太屋特色">
   <div class="wrap">
-    <div class="fact"><b>每天烘</b><span>新鮮不用等</span></div>
+    <div class="fact"><b>每天烘，馬上送</b><span>全省運送</span></div>
     <div class="fact"><b>家用批發價</b><span>價格回饋主顧</span></div>
     <div class="fact"><b>貨到付款</b><span>收到再付，安心</span></div>
     <div class="fact"><b>無濾紙專用</b><span>金屬濾網沖煮</span></div>
@@ -370,8 +389,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     </div>
     <div class="why-row">
       <div class="why-num">三</div>
-      <h3>每天烘，不用等</h3>
-      <p><b>每天烘焙</b>，不用湊單、不用等排程。想補貨時打通電話，喝到的就是新鮮的豆子。</p>
+      <h3>每天烘，馬上送</h3>
+      <p><b>每天烘焙，馬上送</b>，全省運送。不用湊單、不用等排程。想補貨時打通電話，喝到的就是新鮮的豆子。</p>
     </div>
     <div class="why-row">
       <div class="why-num">四</div>
@@ -461,6 +480,50 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       4. Tsai &amp; Jioe（2021），不同烘焙程度下綠原酸含量隨烘焙加深下降，<i>Processes</i>。<a href="https://www.mdpi.com/2227-9717/9/11/2040" target="_blank" rel="noopener">https://www.mdpi.com/2227-9717/9/11/2040</a><br>
       5. 濾紙、布、金屬濾網對油脂與口感影響的整理（含 cafestol 健康提醒）。<a href="https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/" target="_blank" rel="noopener">https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/</a><br>
       6. 咖啡酸度與發展不足的區別：好的淺焙明亮帶甜，發展不足才草味尖酸。<a href="https://melbnote.com/coffee-acidity-in-depth/" target="_blank" rel="noopener">https://melbnote.com/coffee-acidity-in-depth/</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="edu" id="bean-knowledge">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">豆知識・闢謠與查證</div>
+      <h2>豆知識、闢謠、查證，分頁看清楚</h2>
+      <p>教育用：先講豆子怎麼選，再拆常見誤會，最後附來源。不是淺焙不好，是虎太屋 KOTAYA 做無濾紙專用這一味。</p>
+    </div>
+    <div class="edu-tabs" role="tablist" aria-label="豆知識闢謠查證分頁">
+      <button type="button" class="edu-tab bean-tab" role="tab" id="beanTab1" aria-controls="beanPanel1" aria-selected="true">一、豆知識</button>
+      <button type="button" class="edu-tab bean-tab" role="tab" id="beanTab2" aria-controls="beanPanel2" aria-selected="false">二、闢謠</button>
+      <button type="button" class="edu-tab bean-tab" role="tab" id="beanTab3" aria-controls="beanPanel3" aria-selected="false">三、查證來源</button>
+    </div>
+    <div class="edu-panel bean-panel" role="tabpanel" id="beanPanel1" aria-labelledby="beanTab1">
+      <h3>一、豆知識：烘焙、油脂、厚度</h3>
+      <div class="bean-grid">
+        <div class="bean-card"><b>中焙</b><p>酸甜平衡，第一次買最穩，適合家用各類壺具不用濾紙。</p></div>
+        <div class="bean-card"><b>中深焙</b><p>甜感與醇厚度上來，可可堅果香，油脂與厚度更進杯。</p></div>
+        <div class="bean-card"><b>深焙</b><p>濃郁厚實，苦甜交織，喉甜最明顯。</p></div>
+      </div>
+      <p class="edu-note"><b>記住：</b>濾紙濾掉的，不只是雜質，還有油脂、厚度，和喉嚨那口甜。虎太屋每天烘，馬上送，全省運送。</p>
+    </div>
+    <div class="edu-panel bean-panel" role="tabpanel" id="beanPanel2" aria-labelledby="beanTab2" hidden>
+      <h3>二、闢謠：三個常見誤會</h3>
+      <div class="myth"><b>誤會一：淺焙就是沒烘熟。</b><br>不對。烘得好的淺焙可以明亮又甜；草味、尖酸、空洞，多半是發展不足或萃取不足。虎太屋不賣淺焙，是定位不合，不是說淺焙都是瑕疵。</div>
+      <div class="myth"><b>誤會二：油脂多就一定更健康。</b><br>不對。油脂帶來厚度與口感，但咖啡油脂含 cafestol 等成分，有膽固醇顧慮請諮詢醫師，或改用濾紙沖法。</div>
+      <div class="myth"><b>誤會三：免運費就是真的免費。</b><br>虎太屋不這樣做：運費以郵局公開為準，沒有聲稱免運費卻灌水至價格裡，公開透明。</div>
+    </div>
+    <div class="edu-panel bean-panel" role="tabpanel" id="beanPanel3" aria-labelledby="beanTab3" hidden>
+      <h3>三、查證來源</h3>
+      <div class="edu-sources">
+        <b>來源出處（查證日期：2026-12-27）</b><br>
+        1. 店家 Google Map 圖文說明：「濾紙濾掉的，不只是雜質，還有油脂、厚度，和喉嚨那口甜。」<br>
+        2. 台視新聞整理烘焙程度差異。<a href="https://news.ttv.com.tw/news/11512240001800W" target="_blank" rel="noopener">https://news.ttv.com.tw/news/11512240001800W</a><br>
+        3. Moon, Yoo &amp; Shibamoto（2009），烘焙與綠原酸、酸度關係。<a href="https://pubmed.ncbi.nlm.nih.gov/19530715/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/19530715/</a><br>
+        4. Tsai &amp; Jioe（2021），綠原酸隨烘焙加深下降。<a href="https://www.mdpi.com/2227-9717/9/11/2040" target="_blank" rel="noopener">https://www.mdpi.com/2227-9717/9/11/2040</a><br>
+        5. 濾紙與金屬濾網油脂口感整理（含 cafestol 提醒）。<a href="https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/" target="_blank" rel="noopener">https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/</a><br>
+        6. 咖啡酸度與發展不足區別。<a href="https://melbnote.com/coffee-acidity-in-depth/" target="_blank" rel="noopener">https://melbnote.com/coffee-acidity-in-depth/</a>
+      </div>
+      <p><a href="#no-light"><b>看「為什麼不賣淺焙」圖解分頁 →</b></a></p>
     </div>
   </div>
 </section>
@@ -1035,6 +1098,19 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       if(dir) $("dirBtn").href = dir;
     } else showFallback();
   }catch(e){ showFallback(); }
+})();
+</script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.bean-tab'));
+  var panels=[].slice.call(document.querySelectorAll('.bean-panel'));
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');});
+      panels.forEach(function(p,j){p.hidden=j!==i;});
+    });
+  });
 })();
 </script>
 </body>
