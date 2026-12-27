@@ -182,6 +182,19 @@ input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(
 .stepper button{width:52px;height:52px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);
   font-size:26px;font-weight:900;cursor:pointer;line-height:1}
 .stepper output{min-width:86px;text-align:center;font-weight:900;font-size:20px}
+.order-line{border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;background:var(--paper)}
+.order-line-top{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.order-line-top select{flex:1;min-width:0}
+.line-remove{flex:none;width:52px;height:56px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:24px;font-weight:900;cursor:pointer}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spec-box{border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--surface);text-align:center}
+.spec-box .spec-name{font-weight:900;font-size:19px}
+.spec-box .spec-price{color:var(--muted);font-size:15px;margin-bottom:8px}
+.spec-stepper{display:inline-flex;align-items:center;gap:6px}
+.spec-stepper button{width:48px;height:48px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:25px;font-weight:900;cursor:pointer;line-height:1}
+.spec-stepper output{min-width:52px;text-align:center;font-weight:900;font-size:20px}
+.add-line{width:100%;min-height:56px;border-radius:999px;border:2px dashed var(--copper);background:transparent;color:var(--copper-d);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+@media(max-width:560px){.spec-grid{grid-template-columns:1fr 1fr}.spec-box{padding:10px 6px}.spec-stepper button{width:44px;height:44px}}
 .preview-card{position:sticky;top:86px;background:rgba(255,255,255,.06);border:1px solid rgba(247,234,216,.25);
   border-radius:24px;padding:28px}
 .preview-card h3{font-size:24px;margin-bottom:6px}
@@ -403,7 +416,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <div class="sec-head">
       <div class="k">訂購表單</div>
       <h2>填好，按訂購完成</h2>
-      <p>價目表和訂購表單分開：上面只看價格，這裡另外填品項與數量，按「訂購完成」送出。</p>
+      <p>價目表和訂購表單分開：上面只看價格，這裡選品項，可多項一起訂；每項 500g 與 1公斤各選數量，按「訂購完成」送出。</p>
     </div>
     <div class="order-grid">
       <form class="form-card" id="orderForm" autocomplete="on">
@@ -424,9 +437,14 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
             <button type="button" data-v="客制品（依規格洽詢、不公開報價）" aria-pressed="false">客制品（洽詢）</button>
           </div>
         </fieldset>
-        <div class="field">
-          <label for="fBean">想要的咖啡 <span class="hint">（照上方價目表另外填品項名稱；客制品請寫規格要求）</span></label>
-          <input type="text" id="fBean" placeholder="例：平常喝的那款／喜歡香濃不酸的">
+        <fieldset class="field" id="linesField">
+          <legend>訂購品項 <span class="hint">（可多項；每項 500g／1公斤各選數量）</span></legend>
+          <div id="orderLines"></div>
+          <button type="button" class="add-line" id="addLine">＋ 新增一項</button>
+        </fieldset>
+        <div class="field" id="customField" style="display:none">
+          <label for="fBean">客制品規格要求 <span class="hint">（請寫規格與數量，不公開報價）</span></label>
+          <input type="text" id="fBean" placeholder="例：規格要求與需要的數量">
         </div>
         <fieldset class="field">
           <legend>烘焙程度</legend>
@@ -457,15 +475,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
             </div>
           </fieldset>
         </div>
-        <div class="two">
-          <div class="field">
-            <label id="qtyLabel">數量</label>
-            <div class="stepper" role="group" aria-labelledby="qtyLabel">
-              <button type="button" id="qtyMinus" aria-label="減少一包">−</button>
-              <output id="qtyOut" aria-live="polite">0 包</output>
-              <button type="button" id="qtyPlus" aria-label="增加一包">＋</button>
-            </div>
-          </div>
+        <div>
           <fieldset class="field">
             <legend>取貨方式</legend>
             <div class="seg" id="segShip">
@@ -603,7 +613,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     "不確定，請老闆推薦":"<b>交給老闆</b>：把你平常的沖法與口味告訴店家，依烘焙技術幫你配最適合的豆子。"
   };
 
-  var state = { type:"通銷品（照價目表）", roast:"中焙", brew:"無濾紙專用", grind:"咖啡豆（不磨粉）", ship:"宅配・貨到付款", qty:0 };
+  var state = { type:"通銷品（照價目表）", roast:"中焙", brew:"無濾紙專用", grind:"咖啡豆（不磨粉）", ship:"宅配・貨到付款" };
 
   function pressGroup(container, value){
     var btns = container.querySelectorAll("button");
@@ -629,7 +639,11 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       render();
     });
   }
-  seg("segType","type");
+  seg("segType","type", function(){
+    var custom = state.type.indexOf("客制品")===0;
+    $("linesField").style.display = custom ? "none" : "";
+    $("customField").style.display = custom ? "" : "none";
+  });
   seg("segRoast","roast");
   seg("segBrew","brew");
   seg("segGrind","grind");
@@ -637,15 +651,78 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     $("addrField").style.display = state.ship.indexOf("宅配")===0 ? "" : "none";
   });
 
-  $("qtyMinus").addEventListener("click", function(){ state.qty = Math.max(0, state.qty-1); render(); });
-  $("qtyPlus").addEventListener("click", function(){ state.qty = Math.min(99, state.qty+1); render(); });
+  var PRODUCTS = [
+    {key:"深培", name:"薩爾瓦多 深培", p500:540, p1000:1080},
+    {key:"阿帕內卡", name:"薩爾瓦多 阿帕內卡", p500:840, p1000:1680},
+    {key:"奇喬特佩克", name:"薩爾瓦多 奇喬特佩克", p500:1250, p1000:2500},
+    {key:"卡卡瓦蒂克", name:"薩爾瓦多 卡卡瓦蒂克", p500:2000, p1000:4000},
+    {key:"特卡帕", name:"薩爾瓦多 特卡帕", p500:1500, p1000:3000},
+    {key:"埃爾巴爾薩莫", name:"薩爾瓦多 埃爾巴爾薩莫", p500:3000, p1000:6000},
+    {key:"阿洛特佩克", name:"薩爾瓦多 阿洛特佩克", p500:2500, p1000:5000},
+    {key:"黃金曼特寧", name:"印尼 黃金曼特寧", p500:600, p1000:1200},
+    {key:"耶加雪菲", name:"非洲 耶加雪菲 G1", p500:960, p1000:1920},
+    {key:"薇薇特南果", name:"瓜地馬拉 薇薇特南果", p500:780, p1000:1560},
+    {key:"聖文森", name:"宏都拉斯 聖文森", p500:840, p1000:1680},
+    {key:"聖奧古斯丁", name:"哥倫比亞 聖奧古斯丁", p500:600, p1000:1200},
+    {key:"SHB", name:"哥斯大黎加 SHB", p500:840, p1000:1680}
+  ];
+  function specBox(spec, label){
+    return '<div class="spec-box"><div class="spec-name">'+label+'</div>'+
+      '<div class="spec-price" data-price="'+spec+'"></div>'+
+      '<div class="spec-stepper"><button type="button" data-act="minus" data-spec="'+spec+'" aria-label="減少'+label+'">−</button>'+
+      '<output data-out="'+spec+'">0</output>'+
+      '<button type="button" data-act="plus" data-spec="'+spec+'" aria-label="增加'+label+'">＋</button></div></div>';
+  }
+  function addLine(){
+    var div = document.createElement("div");
+    div.className = "order-line";
+    div.dataset.q500 = "0"; div.dataset.q1000 = "0";
+    var opts = PRODUCTS.map(function(p,i){ return '<option value="'+i+'">'+p.name+'</option>'; }).join("");
+    div.innerHTML = '<div class="order-line-top"><select aria-label="選擇品項">'+opts+'</select>'+
+      '<button type="button" class="line-remove" aria-label="移除這一項">×</button></div>'+
+      '<div class="spec-grid">'+specBox("q500","500g（1袋）")+specBox("q1000","1公斤（2袋）")+'</div>';
+    $("orderLines").appendChild(div);
+    updateLine(div); render();
+  }
+  function updateLine(div){
+    var p = PRODUCTS[Number(div.querySelector("select").value)];
+    div.querySelector('[data-price="q500"]').textContent = p.p500 + "元／袋";
+    div.querySelector('[data-price="q1000"]').textContent = p.p1000 + "元／份";
+    div.querySelector('[data-out="q500"]').textContent = div.dataset.q500;
+    div.querySelector('[data-out="q1000"]').textContent = div.dataset.q1000;
+  }
+  function collectLines(){
+    var out = [];
+    document.querySelectorAll(".order-line").forEach(function(div){
+      var p = PRODUCTS[Number(div.querySelector("select").value)];
+      var q500 = Number(div.dataset.q500), q1000 = Number(div.dataset.q1000);
+      if(q500>0 || q1000>0) out.push({p:p, q500:q500, q1000:q1000});
+    });
+    return out;
+  }
+  $("addLine").addEventListener("click", addLine);
+  $("orderLines").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var div = e.target.closest(".order-line");
+    if(b.classList.contains("line-remove")){
+      if(document.querySelectorAll(".order-line").length>1) div.remove();
+      else { div.dataset.q500="0"; div.dataset.q1000="0"; updateLine(div); }
+      render(); return;
+    }
+    var spec = b.getAttribute("data-spec"); if(!spec) return;
+    var v = Number(div.dataset[spec]) + (b.getAttribute("data-act")==="plus" ? 1 : -1);
+    div.dataset[spec] = String(Math.max(0, Math.min(99, v)));
+    updateLine(div); render();
+  });
+  $("orderLines").addEventListener("change", function(e){
+    var div = e.target.closest(".order-line"); if(div){ updateLine(div); render(); }
+  });
 
   ["fName","fPhone","fBean","fAddr","fNote"].forEach(function(id){
     $(id).addEventListener("input", render);
   });
 
   function render(){
-    $("qtyOut").textContent = state.qty + " 包";
     var lines = ["您好，我想訂購虎太屋咖啡："];
     var name = $("fName").value.trim(), phone = $("fPhone").value.trim(),
         bean = $("fBean").value.trim(), addr = $("fAddr").value.trim(),
@@ -653,11 +730,22 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     if(name) lines.push("稱呼：" + name);
     if(phone) lines.push("電話：" + phone);
     lines.push("品項類別：" + state.type);
-    lines.push((state.type.indexOf("客制品")===0 ? "規格要求：" : "想要的咖啡：") + (bean || (state.type.indexOf("客制品")===0 ? "（想洽詢客制品，請聯絡我談規格）" : "（請老闆依口味推薦）")));
+    if(state.type.indexOf("客制品")===0){
+      lines.push("規格要求：" + (bean || "（想洽詢客制品，請聯絡我談規格）"));
+    }else{
+      var items = collectLines(), total = 0;
+      if(!items.length) lines.push("訂購品項：（尚未選數量）");
+      items.forEach(function(it){
+        var parts = [];
+        if(it.q500>0){ parts.push("500g×"+it.q500); total += it.p.p500*it.q500; }
+        if(it.q1000>0){ parts.push("1公斤×"+it.q1000); total += it.p.p1000*it.q1000; }
+        lines.push("・" + it.p.name + "：" + parts.join("、"));
+      });
+      if(items.length) lines.push("合計約：" + total + "元（店家確認為準）");
+    }
     lines.push("烘焙程度：" + state.roast);
     lines.push("沖煮方式：" + state.brew);
     lines.push("豆／粉：" + state.grind);
-    lines.push("數量：" + state.qty + " 包");
     lines.push("取貨方式：" + state.ship);
     if(state.ship.indexOf("宅配")===0 && addr) lines.push("宅配地址：" + addr);
     if(note) lines.push("備註：" + note);
@@ -666,7 +754,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   }
 
   setRoast("中焙");
-  render();
+  addLine();
 
   /* 只用「訂購完成」一個按鈕：把網站選項送進 Google 表單，
      主帳戶信箱收到通知。訂單送進主帳戶 Google 表單。 */
@@ -682,12 +770,18 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     if(FORM_ENTRY.phone) fields[FORM_ENTRY.phone] = $("fPhone").value.trim();
     if(FORM_ENTRY.address) fields[FORM_ENTRY.address] =
       state.ship.indexOf("宅配")===0 ? $("fAddr").value.trim() : "到店自取";
-    var matched = false;
     if(state.type.indexOf("客制品")!==0){
-      for(var k in FORM_ENTRY.items){
-        if(bean.indexOf(k)>=0 && FORM_ENTRY.items[k]){
-          fields[FORM_ENTRY.items[k]] = String(state.qty); matched = true; break;
-        }
+      var agg = {};
+      collectLines().forEach(function(it){
+        if(!agg[it.p.key]) agg[it.p.key] = {q500:0, q1000:0};
+        agg[it.p.key].q500 += it.q500; agg[it.p.key].q1000 += it.q1000;
+      });
+      for(var k in agg){
+        if(!FORM_ENTRY.items[k]) continue;
+        var parts = [];
+        if(agg[k].q500>0) parts.push("500g×"+agg[k].q500);
+        if(agg[k].q1000>0) parts.push("1公斤×"+agg[k].q1000);
+        fields[FORM_ENTRY.items[k]] = parts.join("；");
       }
     }
     /* 完整訂單文字一律放進客製品欄，烘焙／沖煮／磨粉／取貨等選項不遺漏 */
@@ -701,10 +795,15 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   }
   $("submitBtn").addEventListener("click", function(){
     var text = $("orderText").value;
-    if(!$("fBean").value.trim() || !(state.qty >= 1)){
-      $("copyMsg").textContent = "請先填品項並選數量（至少 1 包），再按訂購完成。";
-      if(!$("fBean").value.trim()){ $("fBean").focus(); }
-      else { $("qtyPlus").focus(); }
+    if(state.type.indexOf("客制品")===0){
+      if(!$("fBean").value.trim()){
+        $("copyMsg").textContent = "請先填客制品規格要求，再按訂購完成。";
+        $("fBean").focus(); return;
+      }
+    }else if(!collectLines().length){
+      $("copyMsg").textContent = "請先選品項數量（500g或1公斤至少選一個），再按訂購完成。";
+      var firstPlus = document.querySelector('.order-line [data-act="plus"]');
+      if(firstPlus) firstPlus.focus();
       return;
     }
     if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
@@ -746,10 +845,9 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       $("copyMsg").textContent = "";
     }
   }
-  document.querySelectorAll("#order input, #order button:not(#submitBtn)").forEach(function(el){
-    el.addEventListener("input", resetSubmitBtn);
-    el.addEventListener("click", resetSubmitBtn);
-  });
+  $("order").addEventListener("input", function(e){ if(e.target.id!=="submitBtn") resetSubmitBtn(); });
+  $("order").addEventListener("click", function(e){ if(e.target.id!=="submitBtn") resetSubmitBtn(); });
+  $("order").addEventListener("change", resetSubmitBtn);
 
 
   /* 地圖 */
