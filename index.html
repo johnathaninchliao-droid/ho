@@ -178,6 +178,9 @@ table.price td.spec small{margin-top:2px}
 .field{margin-bottom:22px}
 .field label,.field legend{display:block;font-weight:900;font-size:18px;margin-bottom:9px;padding:0}
 .field .hint{font-weight:500;color:var(--muted);font-size:15px}
+.tax-check{display:flex;align-items:center;gap:10px;cursor:pointer}
+.tax-check input{width:22px;height:22px;flex:none}
+.tax-summary{margin-top:10px;font-weight:900;color:var(--copper-d);line-height:1.7;white-space:pre-line}
 fieldset.field{border:0;margin:0 0 22px;padding:0}
 input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;font-size:18px;color:var(--ink);
   background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 16px;min-height:56px}
@@ -485,9 +488,17 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
           <label for="fAddr">宅配地址 <span class="hint">（貨到付款寄送用）</span></label>
           <input type="text" id="fAddr" placeholder="例：桃園市龜山區……" autocomplete="street-address">
         </div>
-        <div class="field" style="margin-bottom:0">
+        <div class="field">
           <label for="fNote">備註 <span class="hint">（選填）</span></label>
           <input type="text" id="fNote" placeholder="例：是老客人介紹的／想先試喝看看">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="tax-check" for="fTaxCheck"><input type="checkbox" id="fTaxCheck">是否需要統編（+5%稅金）</label>
+          <div id="fTaxIdField" style="display:none">
+            <label for="fTaxId">統編號碼 <span class="hint">（8碼數字，必填）</span></label>
+            <input type="text" id="fTaxId" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]{8}" placeholder="例：12345678">
+          </div>
+          <div class="tax-summary" id="taxSummary" aria-live="polite"></div>
         </div>
       </form>
 
@@ -692,7 +703,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     var t = cartTotal(), bar = $("cartBar");
     if(t.count>0){
       bar.className = "cart-bar show";
-      bar.innerHTML = '<span>已加入訂單：共 '+t.count+' 份，合計約 '+t.total+' 元</span><a href="#order">看訂單、填資料 ↓</a>';
+      var ti = taxInfo(t.total);
+      bar.innerHTML = '<span>已加入訂單：共 '+t.count+' 份，'+(ti.need ? '含稅合計約 '+ti.grand+' 元（稅金 '+ti.tax+' 元）' : '合計約 '+t.total+' 元')+'</span><a href="#order">看訂單、填資料 ↓</a>';
     }else{
       bar.className = "cart-bar"; bar.innerHTML = "";
     }
@@ -727,20 +739,30 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     var idx=sel.getAttribute("data-idx");
     if(cart[idx]){ cart[idx][sel.getAttribute("data-opt")]=sel.value; render(); }
   });
-  ["fName","fPhone","fBean","fAddr","fNote"].forEach(function(id){
+  ["fName","fPhone","fBean","fAddr","fNote","fTaxId"].forEach(function(id){
     $(id).addEventListener("input", render);
   });
+
+  function taxInfo(total){
+    var need = $("fTaxCheck").checked;
+    var tax = need ? Math.round(total*0.05) : 0;
+    return {need:need, id:$("fTaxId").value.trim(), tax:tax, grand:total+tax};
+  }
+  $("fTaxCheck").addEventListener("change", function(){ updateBuyButtons(); render(); });
 
   function render(){
     var lines = ["您好，我想訂購虎太屋咖啡："];
     var name = $("fName").value.trim(), phone = $("fPhone").value.trim(),
         bean = $("fBean").value.trim(), addr = $("fAddr").value.trim(),
         note = $("fNote").value.trim();
+    $("fTaxIdField").style.display = $("fTaxCheck").checked ? "" : "none";
     if(name) lines.push("稱呼：" + name);
     if(phone) lines.push("電話：" + phone);
     lines.push("品項類別：" + state.type);
     if(state.type.indexOf("客制品")===0){
       lines.push("規格要求：" + (bean || "（想洽詢客制品，請聯絡我談規格）"));
+      var cti = taxInfo(0);
+      if(cti.need) lines.push("需要統編：" + (cti.id || "（尚未填統編號碼）") + "（稅金依報價另加5%）");
     }else{
       var items = collectLines(), total = 0;
       if(!items.length) lines.push("訂購品項：（尚未選購，請在價目表按「加入訂單」）");
@@ -751,7 +773,17 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         lines.push("・" + it.p.name + "：" + parts.join("、") + "（小計 " + (it.p.p500*it.q500 + it.p.p1000*it.q1000) + " 元）");
         lines.push("　烘焙：" + it.roast + "／沖煮：" + it.brew + "／" + it.grind);
       });
-      if(items.length) lines.push("合計約：" + total + "元（店家確認為準）");
+      if(items.length){
+        var ti2 = taxInfo(total);
+        if(ti2.need){
+          lines.push("未稅合計約：" + total + "元");
+          lines.push("需要統編：" + (ti2.id || "（尚未填統編號碼）"));
+          lines.push("稅金（5%）：" + ti2.tax + "元");
+          lines.push("含稅總計約：" + ti2.grand + "元（店家確認為準）");
+        }else{
+          lines.push("合計約：" + total + "元（店家確認為準）");
+        }
+      }
     }
     lines.push("取貨方式：" + state.ship);
     if(state.ship.indexOf("宅配")===0 && addr) lines.push("宅配地址：" + addr);
@@ -761,6 +793,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     var cq = [];
     if(state.type.indexOf("客制品")===0){
       cq.push(bean ? "客制品規格與數量：" + bean : "客制品：尚未填規格與數量");
+      var cqti = taxInfo(0);
+      if(cqti.need) cq.push("需要統編：" + (cqti.id || "（尚未填統編號碼）") + "（稅金依報價另加5%）");
     }else{
       var cItems = collectLines(), cCount = 0, cTotal = 0;
       if(!cItems.length) cq.push("尚未選購");
@@ -770,8 +804,20 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         if(it.q1000>0){ parts.push("1公斤×"+it.q1000); cCount += it.q1000; cTotal += it.p.p1000*it.q1000; }
         cq.push("・" + it.p.name + "：" + parts.join("、") + "（" + it.roast + "／" + it.brew + "／" + it.grind + "）");
       });
-      if(cItems.length) cq.push("共 " + cCount + " 份，合計約 " + cTotal + " 元");
+      if(cItems.length){
+        var ti3 = taxInfo(cTotal);
+        if(ti3.need){
+          cq.push("共 " + cCount + " 份，未稅合計約 " + cTotal + " 元");
+          cq.push("需要統編：" + (ti3.id || "（尚未填統編號碼）") + "，稅金（5%）" + ti3.tax + " 元，含稅總計約 " + ti3.grand + " 元");
+        }else{
+          cq.push("共 " + cCount + " 份，合計約 " + cTotal + " 元");
+        }
+      }
     }
+    var sumTi = taxInfo(state.type.indexOf("客制品")===0 ? 0 : collectLines().reduce(function(a,it){return a+it.p.p500*it.q500+it.p.p1000*it.q1000;},0));
+    $("taxSummary").textContent = !sumTi.need ? "" :
+      (state.type.indexOf("客制品")===0 ? "需要統編，稅金依報價另加5%。" :
+       "稅金（5%）：" + sumTi.tax + " 元\n含稅總計約：" + sumTi.grand + " 元");
     $("confirmQtyList").textContent = cq.join("\n");
     $("orderText").value = lines.join("\n");
   }
@@ -842,6 +888,10 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       var firstBuy = document.querySelector(".buy-btn");
       if(firstBuy) firstBuy.focus({preventScroll:true});
       return;
+    }
+    if($("fTaxCheck").checked && !/^\d{8}$/.test($("fTaxId").value.trim())){
+      invalidBtn("需要統編請填8碼數字統編號碼，再按送出。");
+      $("fTaxId").focus(); return;
     }
     if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
        (state.ship.indexOf("宅配")===0 && !$("fAddr").value.trim())){
