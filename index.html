@@ -130,6 +130,41 @@ nav .wrap{display:flex;align-items:center;gap:8px;min-height:62px}
 .roast-note b{color:var(--copper-d)}
 @media(max-width:860px){.home-grid{grid-template-columns:1fr;gap:30px}}
 
+
+/* education tabs: why no light roast */
+.edu{background:var(--paper)}
+.edu-quote{background:var(--roast);color:var(--cream);border-radius:22px;padding:30px 34px;font-family:"Noto Serif TC",serif;font-size:clamp(24px,4vw,38px);font-weight:900;line-height:1.55;margin-bottom:26px}
+.edu-quote span{color:#f5c98a}
+.edu-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.edu-tab{min-height:54px;padding:11px 24px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+.edu-tab[aria-selected="true"]{background:var(--copper);border-color:var(--copper);color:#fff}
+.edu-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.edu-panel[hidden]{display:none}
+.edu-panel h3{font-size:27px;margin-bottom:10px}
+.edu-panel p{color:var(--muted);margin:0 0 14px}
+.edu-panel p b{color:var(--ink)}
+.edu-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:22px 0}
+.edu-box{border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--paper);text-align:center}
+.edu-box.good{border-color:var(--ok)}
+.edu-box b{display:block;font-size:22px;margin-bottom:6px}
+.edu-box span{color:var(--muted)}
+.edu-arrow{display:flex;align-items:center;font-size:34px;font-weight:900;color:var(--copper)}
+.edu-bars{display:grid;gap:14px;margin:22px 0}
+.edu-bar{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;font-weight:900}
+.edu-track{height:24px;border-radius:999px;background:var(--chip);overflow:hidden}
+.edu-fill{height:100%;border-radius:999px;background:var(--copper)}
+.edu-fill.dark{background:var(--roast2)}
+.edu-fill.green{background:var(--ok)}
+.edu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.edu-card{border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--paper)}
+.edu-card b{display:block;font-size:21px;margin-bottom:6px}
+.edu-card span{color:var(--muted)}
+.edu-note{border-left:5px solid var(--copper);background:var(--chip);border-radius:12px;padding:16px 20px;color:var(--ink)!important}
+.edu-sources{margin-top:24px;color:var(--muted);font-size:15.5px;line-height:1.7}
+.edu-sources b{color:var(--ink)}
+.edu-sources a{word-break:break-all}
+@media(max-width:760px){.edu-flow{grid-template-columns:1fr}.edu-arrow{justify-content:center;transform:rotate(90deg)}.edu-cards{grid-template-columns:1fr}.edu-bar{grid-template-columns:88px 1fr}.edu-panel{padding:22px}}
+
 /* price list */
 .price-note{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:900;color:var(--copper-d);margin-bottom:22px}
 .price-group{font-size:26px;font-weight:900;margin:34px 0 14px}
@@ -278,6 +313,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <a class="brand" href="#top">虎太屋<small>家用咖啡批發</small></a>
     <div class="nav-links">
       <a href="#why">為什麼選虎太屋</a>
+      <a href="#no-light">為什麼不賣淺焙</a>
       <a href="#price">通銷品價目</a>
       <a href="#order">訂購表單</a>
       <a href="#visit">來店地圖</a>
@@ -354,10 +390,9 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       <div class="sec-head" style="margin-bottom:8px">
         <div class="k">無濾紙專用</div>
         <h2>先選喜歡的烘焙程度</h2>
-        <p>虎太屋的咖啡<b>主要適用無濾紙專用金屬濾網沖煮，不是濾紙沖煮</b>。咖啡油脂能進到杯裡，口感更醇厚。不確定烘焙程度也沒關係，點一點看說明。這裡只看烘焙說明，訂購時在下面表單另外選。</p>
+        <p>虎太屋的咖啡<b>主要適用無濾紙專用金屬濾網沖煮，不是濾紙沖煮</b>。咖啡油脂能進到杯裡，口感更醇厚。不確定烘焙程度也沒關係，點一點看說明。這裡只看烘焙說明，訂購時在下面表單另外選。<b>本店不賣淺焙</b>，原因看下面圖解分頁。</p>
       </div>
       <div class="chips" id="roastChips" role="group" aria-label="選擇烘焙程度">
-        <button type="button" class="chip" data-roast="淺焙" aria-pressed="false">淺焙</button>
         <button type="button" class="chip" data-roast="中焙" aria-pressed="true">中焙</button>
         <button type="button" class="chip" data-roast="中深焙" aria-pressed="false">中深焙</button>
         <button type="button" class="chip" data-roast="深焙" aria-pressed="false">深焙</button>
@@ -368,6 +403,67 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   </div>
 </section>
 
+
+
+<section class="edu" id="no-light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">教育圖解・分頁說明</div>
+      <h2>為什麼虎太屋不賣淺焙？</h2>
+      <p>先說清楚：<b>不是淺焙不好，是和虎太屋的無濾紙專用定位不合。</b>淺焙有它明亮花果香的市場；虎太屋要的是油脂、厚度與喉嚨那口甜，所以只做中焙、中深焙、深焙。</p>
+    </div>
+    <div class="edu-quote">濾紙濾掉的，不只是雜質<br>還有<span>油脂、厚度，和喉嚨那口甜</span></div>
+    <div class="edu-tabs" role="tablist" aria-label="不賣淺焙圖解分頁">
+      <button type="button" class="edu-tab" role="tab" id="eduTab1" aria-controls="eduPanel1" aria-selected="true">一、濾紙濾掉什麼</button>
+      <button type="button" class="edu-tab" role="tab" id="eduTab2" aria-controls="eduPanel2" aria-selected="false">二、淺焙差在哪</button>
+      <button type="button" class="edu-tab" role="tab" id="eduTab3" aria-controls="eduPanel3" aria-selected="false">三、虎太屋怎麼選</button>
+    </div>
+
+    <div class="edu-panel" role="tabpanel" id="eduPanel1" aria-labelledby="eduTab1">
+      <h3>一、無濾紙，要把油脂與厚度留進杯裡</h3>
+      <p>店家在 Google Map 圖文說明裡講的就是這一句。查證上，濾紙會擋下較多油脂與細粉，杯子較乾淨明亮；金屬濾網讓較多油脂與細粉通過，口感較厚。這是<b>口感取向</b>，不是誰比較高級。</p>
+      <div class="edu-flow" aria-label="濾紙與金屬濾網對照圖">
+        <div class="edu-box"><b>濾紙沖煮</b><span>油脂、細粉多被擋下<br>乾淨、明亮、較輕</span></div>
+        <div class="edu-arrow" aria-hidden="true">→</div>
+        <div class="edu-box good"><b>虎太屋無濾紙專用</b><span>油脂、厚度進到杯裡<br>醇厚、回甘、喉甜</span></div>
+      </div>
+      <p class="edu-note"><b>教育提醒：</b>油脂多不等於更健康。咖啡油脂含 cafestol 等成分，有膽固醇顧慮的人，請先諮詢醫師，或改用濾紙沖法。</p>
+    </div>
+
+    <div class="edu-panel" role="tabpanel" id="eduPanel2" aria-labelledby="eduTab2" hidden>
+      <h3>二、淺焙：酸香明亮，但身體感較輕</h3>
+      <p>烘焙越淺，通常酸味越明顯、花果香越突出、口感越輕盈；烘焙加深，酸味逐漸減弱，甜苦與厚實感增加，豆表也較容易出現油脂。研究也顯示，綠原酸等成分會隨烘焙加深而下降，與酸感變化有關。</p>
+      <div class="edu-bars" aria-label="烘焙程度與酸感厚度示意圖">
+        <div class="edu-bar"><span>淺焙・酸香</span><div class="edu-track"><div class="edu-fill" style="width:92%"></div></div></div>
+        <div class="edu-bar"><span>淺焙・厚度</span><div class="edu-track"><div class="edu-fill" style="width:38%"></div></div></div>
+        <div class="edu-bar"><span>中深焙・厚度</span><div class="edu-track"><div class="edu-fill green" style="width:78%"></div></div></div>
+        <div class="edu-bar"><span>深焙・醇厚</span><div class="edu-track"><div class="edu-fill dark" style="width:92%"></div></div></div>
+      </div>
+      <p>還要分清：<b>淺焙不等於沒烘熟。</b>烘得好的淺焙可以明亮又甜；草味、尖酸、空洞，多半是發展不足或萃取不足。虎太屋不賣淺焙，不是說淺焙都是瑕疵。</p>
+    </div>
+
+    <div class="edu-panel" role="tabpanel" id="eduPanel3" aria-labelledby="eduTab3" hidden>
+      <h3>三、所以虎太屋只留三種烘焙</h3>
+      <p>本店豆子是為<b>家用各類壺具沖煮不用濾紙</b>而配，要讓油脂、厚度、甜感進杯。淺焙的輕盈酸香放進這套沖法，容易顯得薄、酸先跑出來，喝不到虎太屋要的喉甜，所以直接不賣，不讓客人買錯。</p>
+      <div class="edu-cards">
+        <div class="edu-card"><b>中焙</b><span>酸甜平衡，第一次買最穩。</span></div>
+        <div class="edu-card"><b>中深焙</b><span>甜感與醇厚度上來，可可堅果香。</span></div>
+        <div class="edu-card"><b>深焙</b><span>濃郁厚實，苦甜交織，喉甜最明顯。</span></div>
+      </div>
+      <p class="edu-note"><b>一句話記住：</b>喜歡明亮花果酸香，淺焙店家很多；喜歡無濾紙的油脂、厚度、回甘，虎太屋做這一味。</p>
+    </div>
+
+    <div class="edu-sources">
+      <b>來源出處（查證日期：2026-12-27）</b><br>
+      1. 店家 Google Map 圖文說明：「濾紙濾掉的，不只是雜質，還有油脂、厚度，和喉嚨那口甜。」<br>
+      2. 台視新聞整理烘焙程度差異：淺焙酸味明顯、口感輕盈；中至中深焙較均衡；深焙苦味與厚實口感較突出，豆表可能出現油脂。<a href="https://news.ttv.com.tw/news/11512240001800W" target="_blank" rel="noopener">https://news.ttv.com.tw/news/11512240001800W</a><br>
+      3. Moon, Yoo &amp; Shibamoto（2009），烘焙條件與綠原酸含量、咖啡酸度的關係，<i>Journal of Agricultural and Food Chemistry</i>。<a href="https://pubmed.ncbi.nlm.nih.gov/19530715/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/19530715/</a><br>
+      4. Tsai &amp; Jioe（2021），不同烘焙程度下綠原酸含量隨烘焙加深下降，<i>Processes</i>。<a href="https://www.mdpi.com/2227-9717/9/11/2040" target="_blank" rel="noopener">https://www.mdpi.com/2227-9717/9/11/2040</a><br>
+      5. 濾紙、布、金屬濾網對油脂與口感影響的整理（含 cafestol 健康提醒）。<a href="https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/" target="_blank" rel="noopener">https://dailyextraction.com/materials/paper-vs-cloth-vs-metal-filters/</a><br>
+      6. 咖啡酸度與發展不足的區別：好的淺焙明亮帶甜，發展不足才草味尖酸。<a href="https://melbnote.com/coffee-acidity-in-depth/" target="_blank" rel="noopener">https://melbnote.com/coffee-acidity-in-depth/</a>
+    </div>
+  </div>
+</section>
 
 <section id="price">
   <div class="wrap">
@@ -557,6 +653,10 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       <div class="a">虎太屋的咖啡<b>主要適用無濾紙專用金屬濾網沖煮，不是濾紙沖煮</b>。沖完沖洗濾網即可重複使用；沒有濾紙吸附油脂，杯裡的口感更醇厚。訂購時表單預設就是「無濾紙專用」。</div>
     </details>
     <details>
+      <summary>為什麼不賣淺焙？</summary>
+      <div class="a">不是淺焙不好，是和本店<b>無濾紙專用</b>要的油脂、厚度、喉甜不合。淺焙酸香明亮、口感較輕；虎太屋只做中焙、中深焙、深焙。詳見上方<a href="#no-light"><b>教育圖解分頁</b></a>，附來源出處。</div>
+    </details>
+    <details>
       <summary>我不知道要選哪種豆子，怎麼辦？</summary>
       <div class="a">沒關係。告訴店家你平常<b>怎麼沖</b>（本店主要適用無濾紙專用沖煮；其他沖法也先告訴店家）、喜歡<b>酸一點還是濃一點</b>，老闆會依烘焙程度幫你配。表單裡選「請老闆推薦」也可以。</div>
     </details>
@@ -600,9 +700,25 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   }
   updateStatus(); setInterval(updateStatus, 60000);
 
+
+  /* 教育圖解分頁 */
+  (function(){
+    var tabs=document.querySelectorAll(".edu-tab");
+    function show(tab){
+      for(var i=0;i<tabs.length;i++){
+        var on=tabs[i]===tab;
+        tabs[i].setAttribute("aria-selected", on?"true":"false");
+        var panel=document.getElementById(tabs[i].getAttribute("aria-controls"));
+        if(panel) panel.hidden=!on;
+      }
+    }
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].addEventListener("click", function(){ show(this); });
+    }
+  })();
+
   /* 烘焙程度說明 */
   var roastNotes = {
-    "淺焙":"<b>淺焙</b>：果酸明亮、花香果香明顯，口感清爽。喜歡喝出豆子本身風味、用無濾紙專用沖法慢慢品的人適合。",
     "中焙":"<b>中焙</b>：酸甜平衡、香氣圓潤，無濾紙專用沖法穩定不容易出錯。第一次買、家裡大家一起喝，先從中焙開始最穩。",
     "中深焙":"<b>中深焙</b>：甜感與醇厚度上來，帶可可、堅果香。加牛奶也撐得住，義式機與摩卡壺都合適。",
     "深焙":"<b>深焙</b>：濃郁厚實、苦甜交織，提神感最強。喜歡老派濃咖啡、加奶做拿鐵的人選這個。",
@@ -660,7 +776,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     {key:"SHB", name:"哥斯大黎加 SHB", p500:840, p1000:1680}
   ];
   var cart = {}; /* {品項index:{q500,q1000,roast,brew,grind}} 每品項各自選項 */
-  var ROASTS=["淺焙","中焙","中深焙","深焙","不確定，請老闆推薦"];
+  var ROASTS=["中焙","中深焙","深焙","不確定，請老闆推薦"];
   var BREWS=["無濾紙專用","義式機","摩卡壺","美式機","冷萃"];
   var GRINDS=["咖啡豆（不磨粉）","請幫我磨粉"];
   function newCartItem(){return {q500:0,q1000:0,roast:"中焙",brew:"無濾紙專用",grind:"咖啡豆（不磨粉）"};}
