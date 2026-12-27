@@ -77,10 +77,12 @@ nav .wrap{display:flex;align-items:center;gap:8px;min-height:62px}
 .btn:active{transform:scale(.98)}
 .btn-call{background:var(--copper);color:#fff}
 .btn-call:hover{background:var(--copper-d)}
-.btn-call.btn-sending{background:#8a7a68;color:#fff;cursor:wait}
-.btn-call.btn-sent{background:#1a7f37;color:#fff;cursor:default;opacity:1}
+.btn-call.btn-sending{background:#8a7a68!important;color:#fff!important;cursor:wait}
+.btn-call.btn-confirm{background:#1d4ed8!important;color:#fff!important}
+.btn-call.btn-invalid{background:#b42318!important;color:#fff!important}
+.btn-call.btn-sent{background:#1a7f37!important;color:#fff!important;cursor:default;opacity:1}
 .btn-call.btn-sent:hover{background:#1a7f37}
-.btn-call.btn-failed{background:#b42318;color:#fff}
+.btn-call.btn-failed{background:#b42318!important;color:#fff!important}
 .btn-call:disabled{opacity:1}
 .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(247,234,216,.55)}
 .btn-ghost:hover{border-color:var(--cream)}
@@ -425,7 +427,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>線上填好訂購，或打電話</h3>
-        <p>在價目表想買的規格欄按「加入訂單」，填好資料按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
+        <p>在價目表想買的規格欄按「加入訂單」，填好資料按「送出」，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
       <div class="step"><div class="n">2</div><h3>確認豆子與價格</h3>
         <p>店家依你平常的喝法推薦豆子，確認數量與金額，談好再出貨。</p></div>
       <div class="step"><div class="n">3</div><h3>貨到付款</h3>
@@ -438,8 +440,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   <div class="wrap">
     <div class="sec-head">
       <div class="k">訂購表單</div>
-      <h2>填好，按訂購完成</h2>
-      <p>在上面價目表想買的規格欄按「加入訂單」，品項就會出現在這裡並自動總計；數量可在這裡增減，填好按「訂購完成」送出。</p>
+      <h2>填好，按送出</h2>
+      <p>在上面價目表想買的規格欄按「加入訂單」，品項就會出現在這裡並自動總計；數量可在這裡增減，填好按「送出」。</p>
     </div>
     <div class="order-grid">
       <form class="form-card" id="orderForm" autocomplete="on">
@@ -490,11 +492,11 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
 
       <div class="preview-card">
         <h3>您的訂單文字</h3>
-        <p>左邊填什麼，這裡就自動寫好。確認無誤，按下面「訂購完成」送出。</p>
+        <p>左邊填什麼，這裡就自動寫好。確認無誤，按下面「送出」。</p>
         <textarea id="orderText" readonly aria-label="產生的訂購詢問文字"></textarea>
         <div class="confirm-qty" id="confirmQty" aria-live="polite"><b>送出前再次確認數量</b><div id="confirmQtyList">尚未選購</div></div>
-        <button type="button" class="btn btn-call" id="submitBtn">訂購完成</button>
-        <p class="line-note">按下「訂購完成」，訂單就送到店家信箱。店家確認豆子與金額後會與您聯絡，貨到付款。</p>
+        <button type="button" class="btn btn-call" id="submitBtn">送出</button>
+        <p class="line-note">按「送出」會先變藍色請再次確認數量，再按一次才送到店家信箱；送出成功變綠色「✓ 訂購完成」，沒填好會變紅色提醒。店家確認豆子與金額後會與您聯絡，貨到付款。</p>
         <a class="btn btn-light" href="tel:+88633973923">☎ 直接打電話 03-3973923</a>
         <div class="copied" id="copyMsg" aria-live="polite"></div>
       </div>
@@ -752,7 +754,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     if(state.ship.indexOf("宅配")===0 && addr) lines.push("宅配地址：" + addr);
     if(note) lines.push("備註：" + note);
     lines.push(state.type.indexOf("客制品")===0 ? "客制品請依規格報價，謝謝！" : "請幫我確認豆子與金額，謝謝！");
-    /* 送出前再次確認數量：放在「訂購完成」按鈕正上方 */
+    /* 送出前再次確認數量：放在「送出」按鈕正上方 */
     var cq = [];
     if(state.type.indexOf("客制品")===0){
       cq.push(bean ? "客制品規格與數量：" + bean : "客制品：尚未填規格與數量");
@@ -774,7 +776,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   setRoast("中焙");
   refreshCart();
 
-  /* 只用「訂購完成」一個按鈕：把網站選項送進 Google 表單，
+  /* 只用「送出」一個按鈕，成功後變「✓ 訂購完成」：把網站選項送進 Google 表單，
      主帳戶信箱收到通知。訂單送進主帳戶 Google 表單。 */
   var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScl7yz9HfkreqFA0UC3RPNvYqhcUeQkWN8kdAFfp3swr8EE5A/formResponse";
   var FORM_ENTRY = {
@@ -807,15 +809,32 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
       .then(function(){ return true; }).catch(function(){ return false; });
   }
+  var pendingConfirm = false;
+  function setBtn(stateName, label){
+    var btn = $("submitBtn");
+    btn.classList.remove("btn-sending","btn-sent","btn-failed","btn-confirm","btn-invalid");
+    if(stateName) btn.classList.add(stateName);
+    btn.textContent = label;
+    /* inline background guarantees visible change even in preview iframe */
+    var colors = {"btn-sending":"#8a7a68","btn-sent":"#1a7f37","btn-failed":"#b42318","btn-confirm":"#1d4ed8","btn-invalid":"#b42318"};
+    btn.style.background = colors[stateName] || "";
+    btn.style.color = stateName ? "#fff" : "";
+    btn.style.opacity = "1";
+  }
+  function invalidBtn(msg){
+    pendingConfirm = false;
+    setBtn("btn-invalid", "送出");
+    $("copyMsg").textContent = msg;
+  }
   $("submitBtn").addEventListener("click", function(){
     var text = $("orderText").value;
     if(state.type.indexOf("客制品")===0){
       if(!$("fBean").value.trim()){
-        $("copyMsg").textContent = "請先填客制品規格要求，再按訂購完成。";
+        invalidBtn("請先填客制品規格要求，再按送出。");
         $("fBean").focus(); return;
       }
     }else if(!collectLines().length){
-      $("copyMsg").textContent = "請先在價目表想買的規格欄按「加入訂單」，再按訂購完成。";
+      invalidBtn("請先在價目表想買的規格欄按「加入訂單」，再按送出。");
       document.getElementById("price").scrollIntoView({behavior:"smooth"});
       var firstBuy = document.querySelector(".buy-btn");
       if(firstBuy) firstBuy.focus({preventScroll:true});
@@ -823,33 +842,31 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     }
     if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
        (state.ship.indexOf("宅配")===0 && !$("fAddr").value.trim())){
-      $("copyMsg").textContent = "請先填稱呼、電話" +
-        (state.ship.indexOf("宅配")===0 ? "與宅配地址" : "") + "，再按送出。";
+      invalidBtn("請先填稱呼、電話" +
+        (state.ship.indexOf("宅配")===0 ? "與宅配地址" : "") + "，再按送出。");
       return;
     }
-    /* 最後再次確認數量，取消就不送出 */
-    var summary = $("confirmQtyList").textContent;
-    if(!window.confirm("送出前再次確認數量\n\n" + summary + "\n\n數量正確，按「確定」送出；要改數量，按「取消」。")){
-      $("copyMsg").textContent = "已取消送出。請在訂單裡調整數量，確認後再按訂購完成。";
+    /* 最後再次確認數量：不用 window.confirm（預覽 iframe 會擋，導致按了沒反應不變色）
+       第一次按變藍色確認，第二次按才真的送出 */
+    if(!pendingConfirm){
+      pendingConfirm = true;
+      setBtn("btn-confirm", "數量正確，再按一次送出");
+      $("copyMsg").textContent = "請看上方再次確認數量。數量正確，再按一次藍色按鈕送出；要改數量直接改，改完重新按送出。";
       $("confirmQty").scrollIntoView({behavior:"smooth", block:"center"});
       return;
     }
+    pendingConfirm = false;
     var btn = $("submitBtn");
     btn.disabled = true;
-    btn.classList.remove("btn-sent","btn-failed");
-    btn.classList.add("btn-sending");
-    btn.textContent = "送出中…";
+    setBtn("btn-sending", "送出中…");
     $("copyMsg").textContent = "訂單送出中…";
     submitGoogleForm(text).then(function(ok){
-      btn.classList.remove("btn-sending");
       if(ok){
-        btn.classList.add("btn-sent");
-        btn.textContent = "✓ 已送出，訂購完成";
+        setBtn("btn-sent", "✓ 訂購完成");
         btn.disabled = true;
         $("copyMsg").textContent = "✓ 訂購完成！訂單已送到店家信箱，店家確認後會與您聯絡。";
       }else{
-        btn.classList.add("btn-failed");
-        btn.textContent = "送出失敗，再按一次";
+        setBtn("btn-failed", "送出失敗，再按一次");
         btn.disabled = false;
         $("copyMsg").textContent = "送出沒成功，請再按一次，或打電話 03-3973923 訂購。";
       }
@@ -860,9 +877,9 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   /* 已送出後若再改訂單內容，按鈕恢復原色，可再送新訂單 */
   function resetSubmitBtn(){
     var btn = $("submitBtn");
-    if(btn.classList.contains("btn-sent") || btn.classList.contains("btn-failed")){
-      btn.classList.remove("btn-sent","btn-failed");
-      btn.textContent = "訂購完成";
+    if(btn.classList.contains("btn-sent") || btn.classList.contains("btn-failed") || btn.classList.contains("btn-confirm") || btn.classList.contains("btn-invalid")){
+      pendingConfirm = false;
+      setBtn("", "送出");
       btn.disabled = false;
       $("copyMsg").textContent = "";
     }
