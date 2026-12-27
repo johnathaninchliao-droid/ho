@@ -210,6 +210,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(
 .cart-bar a{color:#fff;text-decoration:underline}
 .cart-empty{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted);font-weight:700;background:var(--paper)}
 .cart-subtotal{text-align:right;font-weight:900;margin-top:10px;color:var(--copper-d)}
+.item-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.item-opts label{display:block;font-weight:900;font-size:15px;color:var(--copper-d);margin-bottom:5px}
+.item-opts select{width:100%;min-height:50px;padding:8px 10px;font-size:16px}
+@media(max-width:560px){.item-opts{grid-template-columns:1fr}}
 @media(max-width:560px){.spec-grid{grid-template-columns:1fr 1fr}.spec-box{padding:10px 6px}.spec-stepper button{width:44px;height:44px}}
 .preview-card{position:sticky;top:86px;background:rgba(255,255,255,.06);border:1px solid rgba(247,234,216,.25);
   border-radius:24px;padding:28px}
@@ -465,35 +469,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
           <label for="fBean">客制品規格要求 <span class="hint">（請寫規格與數量，不公開報價）</span></label>
           <input type="text" id="fBean" placeholder="例：規格要求與需要的數量">
         </div>
-        <fieldset class="field">
-          <legend>烘焙程度</legend>
-          <div class="seg" id="segRoast">
-            <button type="button" data-v="淺焙" aria-pressed="false">淺焙</button>
-            <button type="button" data-v="中焙" aria-pressed="true">中焙</button>
-            <button type="button" data-v="中深焙" aria-pressed="false">中深焙</button>
-            <button type="button" data-v="深焙" aria-pressed="false">深焙</button>
-            <button type="button" data-v="不確定，請老闆推薦" aria-pressed="false">請老闆推薦</button>
-          </div>
-        </fieldset>
-        <div class="two">
-          <fieldset class="field">
-            <legend>沖煮方式</legend>
-            <div class="seg" id="segBrew">
-              <button type="button" data-v="無濾紙專用" aria-pressed="true">無濾紙專用</button>
-              <button type="button" data-v="義式機" aria-pressed="false">義式機</button>
-              <button type="button" data-v="摩卡壺" aria-pressed="false">摩卡壺</button>
-              <button type="button" data-v="美式機" aria-pressed="false">美式機</button>
-              <button type="button" data-v="冷萃" aria-pressed="false">冷萃</button>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend>豆子或磨粉</legend>
-            <div class="seg" id="segGrind">
-              <button type="button" data-v="咖啡豆（不磨粉）" aria-pressed="true">咖啡豆</button>
-              <button type="button" data-v="請幫我磨粉" aria-pressed="false">幫我磨粉</button>
-            </div>
-          </fieldset>
-        </div>
+        <p class="hint" style="margin:0 0 18px">每個品項的烘焙程度、沖煮方式、豆子或磨粉，請在上方該品項卡片裡各自選；不同品項可以不同。</p>
         <div>
           <fieldset class="field">
             <legend>取貨方式</legend>
@@ -633,7 +609,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     "不確定，請老闆推薦":"<b>交給老闆</b>：把你平常的沖法與口味告訴店家，依烘焙技術幫你配最適合的豆子。"
   };
 
-  var state = { type:"通銷品（照價目表）", roast:"中焙", brew:"無濾紙專用", grind:"咖啡豆（不磨粉）", ship:"宅配・貨到付款" };
+  var state = { type:"通銷品（照價目表）", ship:"宅配・貨到付款" };
 
   function pressGroup(container, value){
     var btns = container.querySelectorAll("button");
@@ -664,9 +640,6 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     $("linesField").style.display = custom ? "none" : "";
     $("customField").style.display = custom ? "" : "none";
   });
-  seg("segRoast","roast");
-  seg("segBrew","brew");
-  seg("segGrind","grind");
   seg("segShip","ship", function(){
     $("addrField").style.display = state.ship.indexOf("宅配")===0 ? "" : "none";
   });
@@ -686,7 +659,15 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     {key:"聖奧古斯丁", name:"哥倫比亞 聖奧古斯丁", p500:600, p1000:1200},
     {key:"SHB", name:"哥斯大黎加 SHB", p500:840, p1000:1680}
   ];
-  var cart = {}; /* {品項index:{q500:數量,q1000:數量}}，由價目表按鈕加入 */
+  var cart = {}; /* {品項index:{q500,q1000,roast,brew,grind}} 每品項各自選項 */
+  var ROASTS=["淺焙","中焙","中深焙","深焙","不確定，請老闆推薦"];
+  var BREWS=["無濾紙專用","義式機","摩卡壺","美式機","冷萃"];
+  var GRINDS=["咖啡豆（不磨粉）","請幫我磨粉"];
+  function newCartItem(){return {q500:0,q1000:0,roast:"中焙",brew:"無濾紙專用",grind:"咖啡豆（不磨粉）"};}
+  function optSelect(label,field,options,idx,val){
+    return '<div><label>'+label+'</label><select data-opt="'+field+'" data-idx="'+idx+'" aria-label="'+label+'">'+
+      options.map(function(o){return '<option value="'+o+'"'+(o===val?' selected':'')+'>'+(o==="不確定，請老闆推薦"?"請老闆推薦":o==="咖啡豆（不磨粉）"?"咖啡豆":o==="請幫我磨粉"?"幫我磨粉":o)+'</option>';}).join("")+'</select></div>';
+  }
   function specBox(spec, label, idx){
     return '<div class="spec-box"><div class="spec-name">'+label+'</div>'+
       '<div class="spec-price">'+(spec==="q500" ? PRODUCTS[idx].p500+"元／袋" : PRODUCTS[idx].p1000+"元／份")+'</div>'+
@@ -698,7 +679,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     var out = [];
     Object.keys(cart).sort(function(a,b){return a-b;}).forEach(function(k){
       var it = cart[k];
-      if(it.q500>0 || it.q1000>0) out.push({p:PRODUCTS[Number(k)], q500:it.q500, q1000:it.q1000});
+      if(it.q500>0 || it.q1000>0) out.push({p:PRODUCTS[Number(k)], q500:it.q500, q1000:it.q1000, roast:it.roast, brew:it.brew, grind:it.grind});
     });
     return out;
   }
@@ -721,6 +702,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       var sub = it.p.p500*it.q500 + it.p.p1000*it.q1000;
       return '<div class="order-line"><div class="order-line-top"><b>'+it.p.name+'</b></div>'+
         '<div class="spec-grid">'+specBox("q500","500g（1袋）",idx)+specBox("q1000","1公斤（2袋）",idx)+'</div>'+
+        '<div class="item-opts">'+optSelect("烘焙程度","roast",ROASTS,idx,it.roast)+optSelect("沖煮方式","brew",BREWS,idx,it.brew)+optSelect("豆子或磨粉","grind",GRINDS,idx,it.grind)+'</div>'+
         '<div class="cart-subtotal">小計 '+sub+' 元</div></div>';
     }).join("");
   }
@@ -750,7 +732,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       $("linesField").style.display = ""; $("customField").style.display = "none";
     }
     var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
-    if(!cart[idx]) cart[idx] = {q500:0, q1000:0};
+    if(!cart[idx]) cart[idx] = newCartItem();
     cart[idx][spec] = Math.min(99, cart[idx][spec]+1);
     resetSubmitBtn();
     refreshCart();
@@ -765,6 +747,11 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     refreshCart();
   });
 
+  $("orderLines").addEventListener("change", function(e){
+    var sel=e.target.closest("select[data-opt]"); if(!sel) return;
+    var idx=sel.getAttribute("data-idx");
+    if(cart[idx]){ cart[idx][sel.getAttribute("data-opt")]=sel.value; render(); }
+  });
   ["fName","fPhone","fBean","fAddr","fNote"].forEach(function(id){
     $(id).addEventListener("input", render);
   });
@@ -787,12 +774,10 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         if(it.q500>0){ parts.push("500g×"+it.q500); total += it.p.p500*it.q500; }
         if(it.q1000>0){ parts.push("1公斤×"+it.q1000); total += it.p.p1000*it.q1000; }
         lines.push("・" + it.p.name + "：" + parts.join("、") + "（小計 " + (it.p.p500*it.q500 + it.p.p1000*it.q1000) + " 元）");
+        lines.push("　烘焙：" + it.roast + "／沖煮：" + it.brew + "／" + it.grind);
       });
       if(items.length) lines.push("合計約：" + total + "元（店家確認為準）");
     }
-    lines.push("烘焙程度：" + state.roast);
-    lines.push("沖煮方式：" + state.brew);
-    lines.push("豆／粉：" + state.grind);
     lines.push("取貨方式：" + state.ship);
     if(state.ship.indexOf("宅配")===0 && addr) lines.push("宅配地址：" + addr);
     if(note) lines.push("備註：" + note);
@@ -808,7 +793,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         var parts = [];
         if(it.q500>0){ parts.push("500g×"+it.q500); cCount += it.q500; cTotal += it.p.p500*it.q500; }
         if(it.q1000>0){ parts.push("1公斤×"+it.q1000); cCount += it.q1000; cTotal += it.p.p1000*it.q1000; }
-        cq.push("・" + it.p.name + "：" + parts.join("、"));
+        cq.push("・" + it.p.name + "：" + parts.join("、") + "（" + it.roast + "／" + it.brew + "／" + it.grind + "）");
       });
       if(cItems.length) cq.push("共 " + cCount + " 份，合計約 " + cTotal + " 元");
     }
@@ -834,18 +819,14 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     if(FORM_ENTRY.address) fields[FORM_ENTRY.address] =
       state.ship.indexOf("宅配")===0 ? $("fAddr").value.trim() : "到店自取";
     if(state.type.indexOf("客制品")!==0){
-      var agg = {};
       collectLines().forEach(function(it){
-        if(!agg[it.p.key]) agg[it.p.key] = {q500:0, q1000:0};
-        agg[it.p.key].q500 += it.q500; agg[it.p.key].q1000 += it.q1000;
-      });
-      for(var k in agg){
-        if(!FORM_ENTRY.items[k]) continue;
+        if(!FORM_ENTRY.items[it.p.key]) return;
         var parts = [];
-        if(agg[k].q500>0) parts.push("500g×"+agg[k].q500);
-        if(agg[k].q1000>0) parts.push("1公斤×"+agg[k].q1000);
-        fields[FORM_ENTRY.items[k]] = parts.join("；");
-      }
+        if(it.q500>0) parts.push("500g×"+it.q500);
+        if(it.q1000>0) parts.push("1公斤×"+it.q1000);
+        parts.push(it.roast+"／"+it.brew+"／"+it.grind);
+        fields[FORM_ENTRY.items[it.p.key]] = parts.join("；");
+      });
     }
     /* 完整訂單文字一律放進客製品欄，烘焙／沖煮／磨粉／取貨等選項不遺漏 */
     if(FORM_ENTRY.custom) fields[FORM_ENTRY.custom] = text;
