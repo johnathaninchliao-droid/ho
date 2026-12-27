@@ -194,6 +194,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(
 .spec-stepper button{width:48px;height:48px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:25px;font-weight:900;cursor:pointer;line-height:1}
 .spec-stepper output{min-width:52px;text-align:center;font-weight:900;font-size:20px}
 .add-line{width:100%;min-height:56px;border-radius:999px;border:2px dashed var(--copper);background:transparent;color:var(--copper-d);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+.buy-btn{display:block;width:100%;margin-top:10px;min-height:50px;border:0;border-radius:999px;background:var(--copper);color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer;padding:8px 12px;white-space:nowrap}
+.buy-btn:hover{background:var(--copper-d)}
+.buy-btn:active{transform:scale(.97)}
+.buy-btn.added{background:#1a7f37}
+.cart-bar{display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#1a7f37;color:#fff;border-radius:16px;padding:14px 20px;font-weight:900;font-size:18px;margin:0 0 22px}
+.cart-bar.show{display:flex}
+.cart-bar a{color:#fff;text-decoration:underline}
+.cart-empty{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted);font-weight:700;background:var(--paper)}
+.cart-subtotal{text-align:right;font-weight:900;margin-top:10px;color:var(--copper-d)}
 @media(max-width:560px){.spec-grid{grid-template-columns:1fr 1fr}.spec-box{padding:10px 6px}.spec-stepper button{width:44px;height:44px}}
 .preview-card{position:sticky;top:86px;background:rgba(255,255,255,.06);border:1px solid rgba(247,234,216,.25);
   border-radius:24px;padding:28px}
@@ -351,29 +360,30 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <div class="sec-head">
       <div class="k">通銷品・公開價目</div>
       <h2>通銷品價目表</h2>
-      <p>虎太屋鮮活・特選・飄香咖啡豆焙制所。以下為通銷品價目表，只看價格；訂購請到下面表單另外填。</p>
+      <p>虎太屋鮮活・特選・飄香咖啡豆焙制所。點每個品項的「500g」或「1公斤」按鈕，就會加入下面訂單並自動總計；可多項一起選。</p>
     </div>
     <div class="price-note">生效日期：115年1月1日起・500g（1袋）／1公斤（2袋）</div>
+    <div class="cart-bar" id="cartBar" aria-live="polite"></div>
     <h3 class="price-group">獨賣</h3>
     <div class="table-wrap"><table class="price">
 <thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th>500g（1袋）</th><th>1公斤（2袋）</th></tr></thead><tbody>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>深培・義式・精品級・無濾紙專用・高厚度</td><td class="num">540元<small>（12.96元／杯）</small></td><td class="num">1080元<small>（12.96元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿帕內卡－伊拉馬特佩克 Apaneca-Ilamatepec・特大顆・精品級・無濾紙專用</td><td class="num">840元<small>（20.16元／杯）</small></td><td class="num">1680元<small>（20.16元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>奇喬特佩克 Chichontepec・精品級・無濾紙專用</td><td class="num">1250元<small>（30元／杯）</small></td><td class="num">2500元<small>（30元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>卡卡瓦蒂克 Cacahuatique Mountain Range・精品級・無濾紙專用</td><td class="num">2000元<small>（48元／杯）</small></td><td class="num">4000元<small>（48元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>特卡帕 Tecapa・精品級・無濾紙專用</td><td class="num">1500元<small>（36元／杯）</small></td><td class="num">3000元<small>（36元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>埃爾巴爾薩莫 El Balsamo・精品級・無濾紙專用</td><td class="num">3000元<small>（72元／杯）</small></td><td class="num">6000元<small>（72元／杯）</small></td></tr>
-<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿洛特佩克 Alotepec・精品級・無濾紙專用</td><td class="num">2500元<small>（60元／杯）</small></td><td class="num">5000元<small>（60元／杯）</small></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>深培・義式・精品級・無濾紙專用・高厚度</td><td class="num">540元<small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1080元<small>（12.96元／杯）</small><button type="button" class="buy-btn" data-idx="0" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿帕內卡－伊拉馬特佩克 Apaneca-Ilamatepec・特大顆・精品級・無濾紙專用</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="1" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>奇喬特佩克 Chichontepec・精品級・無濾紙專用</td><td class="num">1250元<small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">2500元<small>（30元／杯）</small><button type="button" class="buy-btn" data-idx="2" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>卡卡瓦蒂克 Cacahuatique Mountain Range・精品級・無濾紙專用</td><td class="num">2000元<small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">4000元<small>（48元／杯）</small><button type="button" class="buy-btn" data-idx="3" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>特卡帕 Tecapa・精品級・無濾紙專用</td><td class="num">1500元<small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">3000元<small>（36元／杯）</small><button type="button" class="buy-btn" data-idx="4" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>埃爾巴爾薩莫 El Balsamo・精品級・無濾紙專用</td><td class="num">3000元<small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">6000元<small>（72元／杯）</small><button type="button" class="buy-btn" data-idx="5" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">薩爾瓦多・獨賣</td><td>阿洛特佩克 Alotepec・精品級・無濾紙專用</td><td class="num">2500元<small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">5000元<small>（60元／杯）</small><button type="button" class="buy-btn" data-idx="6" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
 </tbody></table></div>
     <h3 class="price-group">自家特選</h3>
     <div class="table-wrap"><table class="price">
 <thead><tr><th>國家・分類</th><th>產地・產區・處理廠・使用簡介・益身焙制法</th><th>500g（1袋）</th><th>1公斤（2袋）</th></tr></thead><tbody>
-<tr><td class="origin">印尼・自家特選</td><td>黃金曼特寧・精品級・無濾紙專用（升級原品項）</td><td class="num">600元<small>（14.4元／杯）</small></td><td class="num">1200元<small>（14.4元／杯）</small></td></tr>
-<tr><td class="origin">非洲・自家特選</td><td>耶加雪菲 G1・精品級・無濾紙專用（升級原品項）</td><td class="num">960元<small>（23.04元／杯）</small></td><td class="num">1920元<small>（23.04元／杯）</small></td></tr>
-<tr><td class="origin">瓜地馬拉・自家特選</td><td>薇薇特南果・精品級・無濾紙專用（取代薇拉）</td><td class="num">780元<small>（18.72元／杯）</small></td><td class="num">1560元<small>（18.72元／杯）</small></td></tr>
-<tr><td class="origin">宏都拉斯・自家特選</td><td>聖文森處理廠・精品級・無濾紙專用（升級原品項）</td><td class="num">840元<small>（20.16元／杯）</small></td><td class="num">1680元<small>（20.16元／杯）</small></td></tr>
-<tr><td class="origin">哥倫比亞・自家特選</td><td>聖奧古斯丁・精品級・無濾紙專用（精選升級）</td><td class="num">600元<small>（14.4元／杯）</small></td><td class="num">1200元<small>（14.4元／杯）</small></td></tr>
-<tr><td class="origin">哥斯大黎加・自家特選</td><td>高海拔嚴格硬豆（SHB）・精品級・無濾紙專用（金吉利升級）</td><td class="num">840元<small>（20.16元／杯）</small></td><td class="num">1680元<small>（20.16元／杯）</small></td></tr>
+<tr><td class="origin">印尼・自家特選</td><td>黃金曼特寧・精品級・無濾紙專用（升級原品項）</td><td class="num">600元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1200元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="7" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">非洲・自家特選</td><td>耶加雪菲 G1・精品級・無濾紙專用（升級原品項）</td><td class="num">960元<small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1920元<small>（23.04元／杯）</small><button type="button" class="buy-btn" data-idx="8" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">瓜地馬拉・自家特選</td><td>薇薇特南果・精品級・無濾紙專用（取代薇拉）</td><td class="num">780元<small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1560元<small>（18.72元／杯）</small><button type="button" class="buy-btn" data-idx="9" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">宏都拉斯・自家特選</td><td>聖文森處理廠・精品級・無濾紙專用（升級原品項）</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="10" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">哥倫比亞・自家特選</td><td>聖奧古斯丁・精品級・無濾紙專用（精選升級）</td><td class="num">600元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1200元<small>（14.4元／杯）</small><button type="button" class="buy-btn" data-idx="11" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
+<tr><td class="origin">哥斯大黎加・自家特選</td><td>高海拔嚴格硬豆（SHB）・精品級・無濾紙專用（金吉利升級）</td><td class="num">840元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q500" aria-label="加入訂單 500g">＋ 500g 加入訂單</button></td><td class="num">1680元<small>（20.16元／杯）</small><button type="button" class="buy-btn" data-idx="12" data-spec="q1000" aria-label="加入訂單 1公斤">＋ 1公斤 加入訂單</button></td></tr>
 </tbody></table></div>
     <ul class="price-remarks">
       <li>包裝規格：500g為1袋；1公斤為2袋，1包500g。</li>
@@ -402,7 +412,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>線上填好訂購，或打電話</h3>
-        <p>用下面表單選好口味與數量，按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
+        <p>在價目表點「500g」或「1公斤」按鈕加入訂單，填好資料按「訂購完成」一次送出，訂單直接進店家信箱；或直接打 <a href="tel:+88633973923"><b>03-3973923</b></a>。</p></div>
       <div class="step"><div class="n">2</div><h3>確認豆子與價格</h3>
         <p>店家依你平常的喝法推薦豆子，確認數量與金額，談好再出貨。</p></div>
       <div class="step"><div class="n">3</div><h3>貨到付款</h3>
@@ -416,7 +426,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     <div class="sec-head">
       <div class="k">訂購表單</div>
       <h2>填好，按訂購完成</h2>
-      <p>價目表和訂購表單分開：上面只看價格，這裡選品項，可多項一起訂；每項 500g 與 1公斤各選數量，按「訂購完成」送出。</p>
+      <p>在上面價目表點「500g」或「1公斤」按鈕，品項就會出現在這裡並自動總計；數量可在這裡增減，填好按「訂購完成」送出。</p>
     </div>
     <div class="order-grid">
       <form class="form-card" id="orderForm" autocomplete="on">
@@ -438,9 +448,8 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
           </div>
         </fieldset>
         <fieldset class="field" id="linesField">
-          <legend>訂購品項 <span class="hint">（可多項；每項 500g／1公斤各選數量）</span></legend>
+          <legend>訂購品項 <span class="hint">（從價目表點按鈕加入，可多項）</span></legend>
           <div id="orderLines"></div>
-          <button type="button" class="add-line" id="addLine">＋ 新增一項</button>
         </fieldset>
         <div class="field" id="customField" style="display:none">
           <label for="fBean">客制品規格要求 <span class="hint">（請寫規格與數量，不公開報價）</span></label>
@@ -666,56 +675,83 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
     {key:"聖奧古斯丁", name:"哥倫比亞 聖奧古斯丁", p500:600, p1000:1200},
     {key:"SHB", name:"哥斯大黎加 SHB", p500:840, p1000:1680}
   ];
-  function specBox(spec, label){
+  var cart = {}; /* {品項index:{q500:數量,q1000:數量}}，由價目表按鈕加入 */
+  function specBox(spec, label, idx){
     return '<div class="spec-box"><div class="spec-name">'+label+'</div>'+
-      '<div class="spec-price" data-price="'+spec+'"></div>'+
-      '<div class="spec-stepper"><button type="button" data-act="minus" data-spec="'+spec+'" aria-label="減少'+label+'">−</button>'+
-      '<output data-out="'+spec+'">0</output>'+
-      '<button type="button" data-act="plus" data-spec="'+spec+'" aria-label="增加'+label+'">＋</button></div></div>';
-  }
-  function addLine(){
-    var div = document.createElement("div");
-    div.className = "order-line";
-    div.dataset.q500 = "0"; div.dataset.q1000 = "0";
-    var opts = PRODUCTS.map(function(p,i){ return '<option value="'+i+'">'+p.name+'</option>'; }).join("");
-    div.innerHTML = '<div class="order-line-top"><select aria-label="選擇品項">'+opts+'</select>'+
-      '<button type="button" class="line-remove" aria-label="移除這一項">×</button></div>'+
-      '<div class="spec-grid">'+specBox("q500","500g（1袋）")+specBox("q1000","1公斤（2袋）")+'</div>';
-    $("orderLines").appendChild(div);
-    updateLine(div); render();
-  }
-  function updateLine(div){
-    var p = PRODUCTS[Number(div.querySelector("select").value)];
-    div.querySelector('[data-price="q500"]').textContent = p.p500 + "元／袋";
-    div.querySelector('[data-price="q1000"]').textContent = p.p1000 + "元／份";
-    div.querySelector('[data-out="q500"]').textContent = div.dataset.q500;
-    div.querySelector('[data-out="q1000"]').textContent = div.dataset.q1000;
+      '<div class="spec-price">'+(spec==="q500" ? PRODUCTS[idx].p500+"元／袋" : PRODUCTS[idx].p1000+"元／份")+'</div>'+
+      '<div class="spec-stepper"><button type="button" data-act="minus" data-spec="'+spec+'" data-idx="'+idx+'" aria-label="減少'+label+'">−</button>'+
+      '<output>'+cart[idx][spec]+'</output>'+
+      '<button type="button" data-act="plus" data-spec="'+spec+'" data-idx="'+idx+'" aria-label="增加'+label+'">＋</button></div></div>';
   }
   function collectLines(){
     var out = [];
-    document.querySelectorAll(".order-line").forEach(function(div){
-      var p = PRODUCTS[Number(div.querySelector("select").value)];
-      var q500 = Number(div.dataset.q500), q1000 = Number(div.dataset.q1000);
-      if(q500>0 || q1000>0) out.push({p:p, q500:q500, q1000:q1000});
+    Object.keys(cart).sort(function(a,b){return a-b;}).forEach(function(k){
+      var it = cart[k];
+      if(it.q500>0 || it.q1000>0) out.push({p:PRODUCTS[Number(k)], q500:it.q500, q1000:it.q1000});
     });
     return out;
   }
-  $("addLine").addEventListener("click", addLine);
+  function cartTotal(){
+    var total = 0, count = 0;
+    collectLines().forEach(function(it){
+      total += it.p.p500*it.q500 + it.p.p1000*it.q1000;
+      count += it.q500 + it.q1000;
+    });
+    return {total:total, count:count};
+  }
+  function renderCart(){
+    var box = $("orderLines"), items = collectLines();
+    if(!items.length){
+      box.innerHTML = '<div class="cart-empty">尚未選購。請到上面價目表，點品項的「500g」或「1公斤」按鈕加入訂單。</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(it){
+      var idx = PRODUCTS.indexOf(it.p);
+      var sub = it.p.p500*it.q500 + it.p.p1000*it.q1000;
+      return '<div class="order-line"><div class="order-line-top"><b>'+it.p.name+'</b></div>'+
+        '<div class="spec-grid">'+specBox("q500","500g（1袋）",idx)+specBox("q1000","1公斤（2袋）",idx)+'</div>'+
+        '<div class="cart-subtotal">小計 '+sub+' 元</div></div>';
+    }).join("");
+  }
+  function updateBuyButtons(){
+    document.querySelectorAll(".buy-btn").forEach(function(b){
+      var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
+      var label = spec==="q500" ? "500g" : "1公斤";
+      var qty = cart[idx] ? cart[idx][spec] : 0;
+      b.textContent = qty>0 ? "✓ "+label+" 已選 ×"+qty+"（再點加一）" : "＋ "+label+" 加入訂單";
+      b.classList.toggle("added", qty>0);
+    });
+    var t = cartTotal(), bar = $("cartBar");
+    if(t.count>0){
+      bar.className = "cart-bar show";
+      bar.innerHTML = '<span>已加入訂單：共 '+t.count+' 份，合計約 '+t.total+' 元</span><a href="#order">看訂單、填資料 ↓</a>';
+    }else{
+      bar.className = "cart-bar"; bar.innerHTML = "";
+    }
+  }
+  function refreshCart(){ renderCart(); updateBuyButtons(); render(); }
+  /* 價目表：500g 一個按鈕、1公斤一個按鈕，點了進訂單總計 */
+  $("price").addEventListener("click", function(e){
+    var b = e.target.closest(".buy-btn"); if(!b) return;
+    if(state.type.indexOf("客制品")===0){
+      state.type = "通銷品（照價目表）";
+      pressGroup($("segType"), state.type);
+      $("linesField").style.display = ""; $("customField").style.display = "none";
+    }
+    var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
+    if(!cart[idx]) cart[idx] = {q500:0, q1000:0};
+    cart[idx][spec] = Math.min(99, cart[idx][spec]+1);
+    resetSubmitBtn();
+    refreshCart();
+  });
   $("orderLines").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
-    var div = e.target.closest(".order-line");
-    if(b.classList.contains("line-remove")){
-      if(document.querySelectorAll(".order-line").length>1) div.remove();
-      else { div.dataset.q500="0"; div.dataset.q1000="0"; updateLine(div); }
-      render(); return;
-    }
-    var spec = b.getAttribute("data-spec"); if(!spec) return;
-    var v = Number(div.dataset[spec]) + (b.getAttribute("data-act")==="plus" ? 1 : -1);
-    div.dataset[spec] = String(Math.max(0, Math.min(99, v)));
-    updateLine(div); render();
-  });
-  $("orderLines").addEventListener("change", function(e){
-    var div = e.target.closest(".order-line"); if(div){ updateLine(div); render(); }
+    var idx = b.getAttribute("data-idx"), spec = b.getAttribute("data-spec");
+    if(!cart[idx] || !spec) return;
+    var v = cart[idx][spec] + (b.getAttribute("data-act")==="plus" ? 1 : -1);
+    cart[idx][spec] = Math.max(0, Math.min(99, v));
+    if(cart[idx].q500===0 && cart[idx].q1000===0) delete cart[idx];
+    refreshCart();
   });
 
   ["fName","fPhone","fBean","fAddr","fNote"].forEach(function(id){
@@ -734,12 +770,12 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
       lines.push("規格要求：" + (bean || "（想洽詢客制品，請聯絡我談規格）"));
     }else{
       var items = collectLines(), total = 0;
-      if(!items.length) lines.push("訂購品項：（尚未選數量）");
+      if(!items.length) lines.push("訂購品項：（尚未選購，請在價目表點 500g 或 1公斤 按鈕）");
       items.forEach(function(it){
         var parts = [];
         if(it.q500>0){ parts.push("500g×"+it.q500); total += it.p.p500*it.q500; }
         if(it.q1000>0){ parts.push("1公斤×"+it.q1000); total += it.p.p1000*it.q1000; }
-        lines.push("・" + it.p.name + "：" + parts.join("、"));
+        lines.push("・" + it.p.name + "：" + parts.join("、") + "（小計 " + (it.p.p500*it.q500 + it.p.p1000*it.q1000) + " 元）");
       });
       if(items.length) lines.push("合計約：" + total + "元（店家確認為準）");
     }
@@ -754,7 +790,7 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
   }
 
   setRoast("中焙");
-  addLine();
+  refreshCart();
 
   /* 只用「訂購完成」一個按鈕：把網站選項送進 Google 表單，
      主帳戶信箱收到通知。訂單送進主帳戶 Google 表單。 */
@@ -801,9 +837,10 @@ footer a{color:var(--cream);font-weight:900;text-decoration:none}
         $("fBean").focus(); return;
       }
     }else if(!collectLines().length){
-      $("copyMsg").textContent = "請先選品項數量（500g或1公斤至少選一個），再按訂購完成。";
-      var firstPlus = document.querySelector('.order-line [data-act="plus"]');
-      if(firstPlus) firstPlus.focus();
+      $("copyMsg").textContent = "請先在價目表點「500g」或「1公斤」按鈕加入訂單，再按訂購完成。";
+      document.getElementById("price").scrollIntoView({behavior:"smooth"});
+      var firstBuy = document.querySelector(".buy-btn");
+      if(firstBuy) firstBuy.focus({preventScroll:true});
       return;
     }
     if(!$("fName").value.trim() || !$("fPhone").value.trim() ||
